@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 260" width="100%" height="260" role="img" aria-label="Monthly Contribution Activity">
+  <defs>
+    <linearGradient id="bar-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      .title { font-size: 16px; font-weight: 700; fill: #F8FAFC; letter-spacing: 1px; }
+      .meta { font-size: 11px; fill: #94A3B8; }
+      .val { font-size: 11px; font-weight: 700; fill: #F8FAFC; }
+    </style>
+  </defs>
+  <rect width="1180" height="260" rx="14" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <text x="32" y="38" class="mono title">MONTHLY CONTRIBUTION ACTIVITY</text>
+  <text x="1148" y="38" text-anchor="end" class="mono meta">Last 12 Months</text>
+  <line x1="32" y1="50" x2="1148" y2="50" stroke="#30363D" stroke-width="1"/>
+  <text x="590" y="145" text-anchor="middle" class="mono meta">Monthly activity trend populates automatically when run with GITHUB_TOKEN in GitHub Actions.</text>
+</svg>

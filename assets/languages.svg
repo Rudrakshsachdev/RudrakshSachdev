@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="100%" height="320" role="img" aria-label="Language Distribution">
+  <defs>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      .title { font-size: 16px; font-weight: 700; fill: #F8FAFC; letter-spacing: 1px; }
+      .meta { font-size: 11px; fill: #94A3B8; }
+      .lang-name { font-size: 13px; fill: #F8FAFC; font-weight: 600; }
+      .lang-pct { font-size: 13px; fill: #94A3B8; }
+      .center-num { font-size: 22px; font-weight: 800; fill: #F8FAFC; }
+    </style>
+  </defs>
+
+  <rect width="680" height="320" rx="14" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <text x="28" y="38" class="mono title">LANGUAGE ANALYTICS</text>
+  <text x="652" y="38" text-anchor="end" class="mono meta">Excludes forks &amp; profile repo</text>
+  <line x1="28" y1="50" x2="652" y2="50" stroke="#30363D" stroke-width="1"/>
+
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#161B22" stroke-width="26"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#38BDF8" stroke-width="26" stroke-dasharray="229.22 540.35" stroke-dashoffset="-0.00" transform="rotate(-90 190 175)"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#2DD4BF" stroke-width="26" stroke-dasharray="103.70 540.35" stroke-dashoffset="-229.22" transform="rotate(-90 190 175)"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#818CF8" stroke-width="26" stroke-dasharray="88.31 540.35" stroke-dashoffset="-332.92" transform="rotate(-90 190 175)"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#F472B6" stroke-width="26" stroke-dasharray="68.15 540.35" stroke-dashoffset="-421.24" transform="rotate(-90 190 175)"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#FBBF24" stroke-width="26" stroke-dasharray="42.18 540.35" stroke-dashoffset="-489.39" transform="rotate(-90 190 175)"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#34D399" stroke-width="26" stroke-dasharray="8.65 540.35" stroke-dashoffset="-531.57" transform="rotate(-90 190 175)"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#94A3B8" stroke-width="26" stroke-dasharray="0.13 540.35" stroke-dashoffset="-540.22" transform="rotate(-90 190 175)"/>
+  <text x="190" y="179" text-anchor="middle" class="mono center-num">8</text>
+  <text x="190" y="197" text-anchor="middle" class="mono meta">languages</text>
+
+  <g transform="translate(360, 95)">
+    <rect width="12" height="12" rx="3" fill="#38BDF8"/>
+    <text x="22" y="11" class="mono lang-name">Python</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">42.4%</text>
+  </g>
+  <g transform="translate(360, 127)">
+    <rect width="12" height="12" rx="3" fill="#2DD4BF"/>
+    <text x="22" y="11" class="mono lang-name">JavaScript</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">19.2%</text>
+  </g>
+  <g transform="translate(360, 159)">
+    <rect width="12" height="12" rx="3" fill="#818CF8"/>
+    <text x="22" y="11" class="mono lang-name">HTML</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">16.3%</text>
+  </g>
+  <g transform="translate(360, 191)">
+    <rect width="12" height="12" rx="3" fill="#F472B6"/>
+    <text x="22" y="11" class="mono lang-name">CSS</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">12.6%</text>
+  </g>
+  <g transform="translate(360, 223)">
+    <rect width="12" height="12" rx="3" fill="#FBBF24"/>
+    <text x="22" y="11" class="mono lang-name">TypeScript</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">7.8%</text>
+  </g>
+  <g transform="translate(360, 255)">
+    <rect width="12" height="12" rx="3" fill="#34D399"/>
+    <text x="22" y="11" class="mono lang-name">C++</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">1.6%</text>
+  </g>
+  <g transform="translate(360, 287)">
+    <rect width="12" height="12" rx="3" fill="#94A3B8"/>
+    <text x="22" y="11" class="mono lang-name">Other</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">0.0%</text>
+  </g>
+</svg>
