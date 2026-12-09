@@ -2,9 +2,21 @@ name: Update Dynamic GitHub Profile
 
 on:
   schedule:
-    # Refresh metrics and SVGs every 6 hours
+    # Execute automatically every 6 hours (UTC)
     - cron: "0 */6 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/**"
+      - "config.py"
+      - "requirements.txt"
+      - ".github/workflows/update-profile.yml"
+
+concurrency:
+  group: update-profile-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -38,14 +50,36 @@ jobs:
           python scripts/generate_languages.py
           python scripts/update_readme.py
 
-      - name: Commit and push changes if any
+      - name: Verify generated outputs and SVG XML validity
+        run: |
+          python -c "
+          import pathlib, xml.etree.ElementTree as ET
+          svgs = [
+              'assets/header.svg',
+              'assets/stats.svg',
+              'assets/contributions.svg',
+              'assets/activity.svg',
+              'assets/languages.svg',
+          ]
+          for s in svgs:
+              p = pathlib.Path(s)
+              assert p.exists() and p.stat().st_size > 0, f'Missing or empty: {s}'
+              ET.parse(p)
+          assert pathlib.Path('data/github_stats.json').exists(), 'Missing data/github_stats.json'
+          readme = pathlib.Path('README.md').read_text(encoding='utf-8')
+          for s in svgs:
+              assert s in readme, f'README.md missing reference to {s}'
+          print('All generated outputs and SVG XMLs verified.')
+          "
+
+      - name: Commit and push generated changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/github_stats.json assets/ README.md
           if git diff --staged --quiet; then
-            echo "No changes detected; skipping commit."
+            echo "Everything is up to date; skipping commit."
           else
-            git commit -m "chore: update dynamic profile stats and SVGs [skip ci]"
+            git commit -m "chore: refresh GitHub profile analytics [skip ci]"
             git push
           fi
