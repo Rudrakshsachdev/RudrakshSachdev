@@ -16,49 +16,49 @@
   <line x1="28" y1="50" x2="652" y2="50" stroke="#30363D" stroke-width="1"/>
 
   <circle cx="190" cy="175" r="86" fill="none" stroke="#161B22" stroke-width="26"/>
-  <circle cx="190" cy="175" r="86" fill="none" stroke="#38BDF8" stroke-width="26" stroke-dasharray="229.22 540.35" stroke-dashoffset="-0.00" transform="rotate(-90 190 175)"/>
-  <circle cx="190" cy="175" r="86" fill="none" stroke="#2DD4BF" stroke-width="26" stroke-dasharray="103.70 540.35" stroke-dashoffset="-229.22" transform="rotate(-90 190 175)"/>
-  <circle cx="190" cy="175" r="86" fill="none" stroke="#818CF8" stroke-width="26" stroke-dasharray="88.31 540.35" stroke-dashoffset="-332.92" transform="rotate(-90 190 175)"/>
-  <circle cx="190" cy="175" r="86" fill="none" stroke="#F472B6" stroke-width="26" stroke-dasharray="68.15 540.35" stroke-dashoffset="-421.24" transform="rotate(-90 190 175)"/>
-  <circle cx="190" cy="175" r="86" fill="none" stroke="#FBBF24" stroke-width="26" stroke-dasharray="42.18 540.35" stroke-dashoffset="-489.39" transform="rotate(-90 190 175)"/>
-  <circle cx="190" cy="175" r="86" fill="none" stroke="#34D399" stroke-width="26" stroke-dasharray="8.65 540.35" stroke-dashoffset="-531.57" transform="rotate(-90 190 175)"/>
-  <circle cx="190" cy="175" r="86" fill="none" stroke="#94A3B8" stroke-width="26" stroke-dasharray="0.13 540.35" stroke-dashoffset="-540.22" transform="rotate(-90 190 175)"/>
-  <text x="190" y="179" text-anchor="middle" class="mono center-num">8</text>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#38BDF8" stroke-width="26" stroke-dasharray="146.53 540.35" stroke-dashoffset="-0.00" transform="rotate(-90 190 175)"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#2DD4BF" stroke-width="26" stroke-dasharray="112.72 540.35" stroke-dashoffset="-146.53" transform="rotate(-90 190 175)"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#818CF8" stroke-width="26" stroke-dasharray="98.06 540.35" stroke-dashoffset="-259.25" transform="rotate(-90 190 175)"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#F472B6" stroke-width="26" stroke-dasharray="95.79 540.35" stroke-dashoffset="-357.31" transform="rotate(-90 190 175)"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#FBBF24" stroke-width="26" stroke-dasharray="83.05 540.35" stroke-dashoffset="-453.10" transform="rotate(-90 190 175)"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#34D399" stroke-width="26" stroke-dasharray="1.21 540.35" stroke-dashoffset="-536.15" transform="rotate(-90 190 175)"/>
+  <circle cx="190" cy="175" r="86" fill="none" stroke="#94A3B8" stroke-width="26" stroke-dasharray="3.00 540.35" stroke-dashoffset="-537.36" transform="rotate(-90 190 175)"/>
+  <text x="190" y="179" text-anchor="middle" class="mono center-num">15</text>
   <text x="190" y="197" text-anchor="middle" class="mono meta">languages</text>
 
   <g transform="translate(360, 95)">
     <rect width="12" height="12" rx="3" fill="#38BDF8"/>
-    <text x="22" y="11" class="mono lang-name">Python</text>
-    <text x="240" y="11" text-anchor="end" class="mono lang-pct">42.4%</text>
+    <text x="22" y="11" class="mono lang-name">JavaScript</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">27.1%</text>
   </g>
   <g transform="translate(360, 127)">
     <rect width="12" height="12" rx="3" fill="#2DD4BF"/>
-    <text x="22" y="11" class="mono lang-name">JavaScript</text>
-    <text x="240" y="11" text-anchor="end" class="mono lang-pct">19.2%</text>
+    <text x="22" y="11" class="mono lang-name">Python</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">20.9%</text>
   </g>
   <g transform="translate(360, 159)">
     <rect width="12" height="12" rx="3" fill="#818CF8"/>
-    <text x="22" y="11" class="mono lang-name">HTML</text>
-    <text x="240" y="11" text-anchor="end" class="mono lang-pct">16.3%</text>
+    <text x="22" y="11" class="mono lang-name">CSS</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">18.1%</text>
   </g>
   <g transform="translate(360, 191)">
     <rect width="12" height="12" rx="3" fill="#F472B6"/>
-    <text x="22" y="11" class="mono lang-name">CSS</text>
-    <text x="240" y="11" text-anchor="end" class="mono lang-pct">12.6%</text>
+    <text x="22" y="11" class="mono lang-name">TypeScript</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">17.7%</text>
   </g>
   <g transform="translate(360, 223)">
     <rect width="12" height="12" rx="3" fill="#FBBF24"/>
-    <text x="22" y="11" class="mono lang-name">TypeScript</text>
-    <text x="240" y="11" text-anchor="end" class="mono lang-pct">7.8%</text>
+    <text x="22" y="11" class="mono lang-name">HTML</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">15.4%</text>
   </g>
   <g transform="translate(360, 255)">
     <rect width="12" height="12" rx="3" fill="#34D399"/>
-    <text x="22" y="11" class="mono lang-name">C++</text>
-    <text x="240" y="11" text-anchor="end" class="mono lang-pct">1.6%</text>
+    <text x="22" y="11" class="mono lang-name">C</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">0.2%</text>
   </g>
   <g transform="translate(360, 287)">
     <rect width="12" height="12" rx="3" fill="#94A3B8"/>
     <text x="22" y="11" class="mono lang-name">Other</text>
-    <text x="240" y="11" text-anchor="end" class="mono lang-pct">0.0%</text>
+    <text x="240" y="11" text-anchor="end" class="mono lang-pct">0.6%</text>
   </g>
 </svg>

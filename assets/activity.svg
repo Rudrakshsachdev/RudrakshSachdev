@@ -15,5 +15,40 @@
   <text x="32" y="38" class="mono title">MONTHLY CONTRIBUTION ACTIVITY</text>
   <text x="1148" y="38" text-anchor="end" class="mono meta">Last 12 Months</text>
   <line x1="32" y1="50" x2="1148" y2="50" stroke="#30363D" stroke-width="1"/>
-  <text x="590" y="145" text-anchor="middle" class="mono meta">Monthly activity trend populates automatically when run with GITHUB_TOKEN in GitHub Actions.</text>
+  <rect x="77.4" y="211.0" width="44.0" height="4.0" rx="4" fill="url(#bar-grad)"/>
+  <text x="99.4" y="205.0" text-anchor="middle" class="mono val">28</text>
+  <text x="99.4" y="235" text-anchor="middle" class="mono meta">26-01</text>
+  <rect x="168.2" y="195.9" width="44.0" height="19.1" rx="4" fill="url(#bar-grad)"/>
+  <text x="190.2" y="189.9" text-anchor="middle" class="mono val">153</text>
+  <text x="190.2" y="235" text-anchor="middle" class="mono meta">26-02</text>
+  <rect x="259.1" y="151.7" width="44.0" height="63.3" rx="4" fill="url(#bar-grad)"/>
+  <text x="281.1" y="145.7" text-anchor="middle" class="mono val">507</text>
+  <text x="281.1" y="235" text-anchor="middle" class="mono meta">26-03</text>
+  <rect x="349.9" y="171.2" width="44.0" height="43.8" rx="4" fill="url(#bar-grad)"/>
+  <text x="371.9" y="165.2" text-anchor="middle" class="mono val">351</text>
+  <text x="371.9" y="235" text-anchor="middle" class="mono meta">26-04</text>
+  <rect x="440.8" y="155.4" width="44.0" height="59.6" rx="4" fill="url(#bar-grad)"/>
+  <text x="462.8" y="149.4" text-anchor="middle" class="mono val">477</text>
+  <text x="462.8" y="235" text-anchor="middle" class="mono meta">26-05</text>
+  <rect x="531.6" y="70.0" width="44.0" height="145.0" rx="4" fill="url(#bar-grad)"/>
+  <text x="553.6" y="64.0" text-anchor="middle" class="mono val">1161</text>
+  <text x="553.6" y="235" text-anchor="middle" class="mono meta">26-06</text>
+  <rect x="622.4" y="139.1" width="44.0" height="75.9" rx="4" fill="url(#bar-grad)"/>
+  <text x="644.4" y="133.1" text-anchor="middle" class="mono val">608</text>
+  <text x="644.4" y="235" text-anchor="middle" class="mono meta">26-07</text>
+  <rect x="713.2" y="200.4" width="44.0" height="14.6" rx="4" fill="url(#bar-grad)"/>
+  <text x="735.2" y="194.4" text-anchor="middle" class="mono val">117</text>
+  <text x="735.2" y="235" text-anchor="middle" class="mono meta">26-08</text>
+  <rect x="804.1" y="211.0" width="44.0" height="4.0" rx="4" fill="url(#bar-grad)"/>
+  <text x="826.1" y="205.0" text-anchor="middle" class="mono val">31</text>
+  <text x="826.1" y="235" text-anchor="middle" class="mono meta">26-09</text>
+  <rect x="894.9" y="202.6" width="44.0" height="12.4" rx="4" fill="url(#bar-grad)"/>
+  <text x="916.9" y="196.6" text-anchor="middle" class="mono val">99</text>
+  <text x="916.9" y="235" text-anchor="middle" class="mono meta">26-10</text>
+  <rect x="985.7" y="207.9" width="44.0" height="7.1" rx="4" fill="url(#bar-grad)"/>
+  <text x="1007.7" y="201.9" text-anchor="middle" class="mono val">57</text>
+  <text x="1007.7" y="235" text-anchor="middle" class="mono meta">26-11</text>
+  <rect x="1076.6" y="206.8" width="44.0" height="8.2" rx="4" fill="url(#bar-grad)"/>
+  <text x="1098.6" y="200.8" text-anchor="middle" class="mono val">66</text>
+  <text x="1098.6" y="235" text-anchor="middle" class="mono meta">26-12</text>
 </svg>
