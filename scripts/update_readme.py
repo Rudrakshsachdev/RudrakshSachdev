@@ -54,6 +54,64 @@ def render_featured_projects(repos: list[dict]) -> str:
     return "<table>\n" + "\n".join(rows) + "\n</table>"
 
 
+def render_focus_links() -> str:
+    links = [
+        f'<a href="{c["repo_url"]}"><code>{c["repo_label"]}</code></a>'
+        for c in config.FOCUS_CARDS
+    ]
+    return " &nbsp;·&nbsp; ".join(links)
+
+
+def render_tech_stack_section() -> str:
+    nav_items = [
+        ("Languages", "#programming-languages", "38BDF8"),
+        ("Frontend", "#frontend-development", "2DD4BF"),
+        ("Backend", "#backend-development", "38BDF8"),
+        ("AI / ML", "#ai--machine-learning", "2DD4BF"),
+        ("Databases", "#databases--storage", "38BDF8"),
+        ("Tools", "#developer-tools--infrastructure", "2DD4BF"),
+    ]
+    nav_html = "\n".join(
+        f'  <a href="{anchor}"><img src="https://img.shields.io/badge/{label.replace(" ", "_")}-161B22?style=flat-square" alt="{label}"/></a>'
+        for label, anchor, _ in nav_items
+    )
+
+    blocks = []
+    for cat_key, group in config.TECH_STACK.items():
+        doc_links = " &nbsp;·&nbsp; ".join(
+            f'<a href="{item["url"]}">{item["name"]}</a>'
+            for item in group["items"]
+        )
+        blocks.append(
+            f"""### {group['label']}
+
+<div align="center">
+  <img src="assets/tech/{cat_key}.svg" alt="{group['label']}" width="100%"/>
+</div>
+
+<sub>Docs: {doc_links}</sub>"""
+        )
+
+    categories_md = "\n\n".join(blocks)
+    return f"""<div align="center">
+{nav_html}
+</div>
+
+<br/>
+
+<div align="center">
+  <img src="assets/tech-stack.svg" alt="Technology Ecosystem Overview" width="100%"/>
+</div>
+
+<details>
+  <summary>Browse by Category &amp; Official Documentation</summary>
+  <br/>
+
+{categories_md}
+
+</details>"""
+
+
 def build_readme(data: dict) -> str:
     dev = config.DEVELOPER
     profile = data.get("profile", {})
@@ -67,6 +125,8 @@ def build_readme(data: dict) -> str:
     commits_str = f"{total_commits:,}" if total_commits is not None else "Pending token"
 
     featured_table = render_featured_projects(repos)
+    focus_links = render_focus_links()
+    tech_stack_md = render_tech_stack_section()
 
     return f"""<div align="center">
   <img src="assets/header.svg" alt="{dev['name']} - {dev['title']}" width="100%"/>
@@ -102,71 +162,19 @@ def build_readme(data: dict) -> str:
 
 ## Current Focus
 
-- **Full-Stack Engineering** — Architecting end-to-end web applications with clean APIs and responsive interfaces.
-- **AI/ML Applications** — Building applied machine learning, deep learning, and agentic AI workflows.
-- **Backend Architecture** — Designing modular REST services, authentication pipelines, and data-intensive backends.
-- **Scalable Systems** — Optimizing performance, reliability, and deployment automation.
-- **Developer Tooling** — Creating automation scripts, security testing labs, and internal engineering tools.
+<div align="center">
+  <img src="assets/current-focus.svg" alt="Current Focus Engineering Dashboard" width="100%"/>
+</div>
+
+<p align="center">
+  <sub>Active Repositories: {focus_links}</sub>
+</p>
 
 ---
 
 ## Tech Stack
 
-<table>
-  <tr>
-    <td width="18%"><strong>Languages</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/Python-0D1117?style=flat-square&logo=python&logoColor=38BDF8" alt="Python"/>
-      <img src="https://img.shields.io/badge/Java-0D1117?style=flat-square&logo=openjdk&logoColor=38BDF8" alt="Java"/>
-      <img src="https://img.shields.io/badge/JavaScript-0D1117?style=flat-square&logo=javascript&logoColor=38BDF8" alt="JavaScript"/>
-      <img src="https://img.shields.io/badge/TypeScript-0D1117?style=flat-square&logo=typescript&logoColor=38BDF8" alt="TypeScript"/>
-      <img src="https://img.shields.io/badge/SQL-0D1117?style=flat-square&logo=postgresql&logoColor=38BDF8" alt="SQL"/>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Frontend</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/React-0D1117?style=flat-square&logo=react&logoColor=2DD4BF" alt="React"/>
-      <img src="https://img.shields.io/badge/Next.js-0D1117?style=flat-square&logo=nextdotjs&logoColor=2DD4BF" alt="Next.js"/>
-      <img src="https://img.shields.io/badge/HTML5-0D1117?style=flat-square&logo=html5&logoColor=2DD4BF" alt="HTML5"/>
-      <img src="https://img.shields.io/badge/CSS3-0D1117?style=flat-square&logo=css3&logoColor=2DD4BF" alt="CSS3"/>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Backend</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/FastAPI-0D1117?style=flat-square&logo=fastapi&logoColor=38BDF8" alt="FastAPI"/>
-      <img src="https://img.shields.io/badge/Node.js-0D1117?style=flat-square&logo=nodedotjs&logoColor=38BDF8" alt="Node.js"/>
-      <img src="https://img.shields.io/badge/Django-0D1117?style=flat-square&logo=django&logoColor=38BDF8" alt="Django"/>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>AI / ML</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/PyTorch-0D1117?style=flat-square&logo=pytorch&logoColor=2DD4BF" alt="PyTorch"/>
-      <img src="https://img.shields.io/badge/TensorFlow-0D1117?style=flat-square&logo=tensorflow&logoColor=2DD4BF" alt="TensorFlow"/>
-      <img src="https://img.shields.io/badge/Scikit--learn-0D1117?style=flat-square&logo=scikitlearn&logoColor=2DD4BF" alt="Scikit-learn"/>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Databases</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/PostgreSQL-0D1117?style=flat-square&logo=postgresql&logoColor=38BDF8" alt="PostgreSQL"/>
-      <img src="https://img.shields.io/badge/MongoDB-0D1117?style=flat-square&logo=mongodb&logoColor=38BDF8" alt="MongoDB"/>
-      <img src="https://img.shields.io/badge/Supabase-0D1117?style=flat-square&logo=supabase&logoColor=38BDF8" alt="Supabase"/>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Tools</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/Git-0D1117?style=flat-square&logo=git&logoColor=2DD4BF" alt="Git"/>
-      <img src="https://img.shields.io/badge/GitHub-0D1117?style=flat-square&logo=github&logoColor=2DD4BF" alt="GitHub"/>
-      <img src="https://img.shields.io/badge/Docker-0D1117?style=flat-square&logo=docker&logoColor=2DD4BF" alt="Docker"/>
-      <img src="https://img.shields.io/badge/Linux-0D1117?style=flat-square&logo=linux&logoColor=2DD4BF" alt="Linux"/>
-      <img src="https://img.shields.io/badge/Postman-0D1117?style=flat-square&logo=postman&logoColor=2DD4BF" alt="Postman"/>
-    </td>
-  </tr>
-</table>
+{tech_stack_md}
 
 ---
 

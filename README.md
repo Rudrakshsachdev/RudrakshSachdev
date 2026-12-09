@@ -32,71 +32,86 @@
 
 ## Current Focus
 
-- **Full-Stack Engineering** — Architecting end-to-end web applications with clean APIs and responsive interfaces.
-- **AI/ML Applications** — Building applied machine learning, deep learning, and agentic AI workflows.
-- **Backend Architecture** — Designing modular REST services, authentication pipelines, and data-intensive backends.
-- **Scalable Systems** — Optimizing performance, reliability, and deployment automation.
-- **Developer Tooling** — Creating automation scripts, security testing labs, and internal engineering tools.
+<div align="center">
+  <img src="assets/current-focus.svg" alt="Current Focus Engineering Dashboard" width="100%"/>
+</div>
+
+<p align="center">
+  <sub>Active Repositories: <a href="https://github.com/Rudrakshsachdev/IILM_AssignFlow"><code>IILM_AssignFlow</code></a> &nbsp;·&nbsp; <a href="https://github.com/Rudrakshsachdev/DescriptAI"><code>DescriptAI</code></a> &nbsp;·&nbsp; <a href="https://github.com/Rudrakshsachdev/FastAPI-Backend"><code>FastAPI-Backend</code></a> &nbsp;·&nbsp; <a href="https://github.com/Rudrakshsachdev/PromptFence"><code>PromptFence</code></a></sub>
+</p>
 
 ---
 
 ## Tech Stack
 
-<table>
-  <tr>
-    <td width="18%"><strong>Languages</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/Python-0D1117?style=flat-square&logo=python&logoColor=38BDF8" alt="Python"/>
-      <img src="https://img.shields.io/badge/Java-0D1117?style=flat-square&logo=openjdk&logoColor=38BDF8" alt="Java"/>
-      <img src="https://img.shields.io/badge/JavaScript-0D1117?style=flat-square&logo=javascript&logoColor=38BDF8" alt="JavaScript"/>
-      <img src="https://img.shields.io/badge/TypeScript-0D1117?style=flat-square&logo=typescript&logoColor=38BDF8" alt="TypeScript"/>
-      <img src="https://img.shields.io/badge/SQL-0D1117?style=flat-square&logo=postgresql&logoColor=38BDF8" alt="SQL"/>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Frontend</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/React-0D1117?style=flat-square&logo=react&logoColor=2DD4BF" alt="React"/>
-      <img src="https://img.shields.io/badge/Next.js-0D1117?style=flat-square&logo=nextdotjs&logoColor=2DD4BF" alt="Next.js"/>
-      <img src="https://img.shields.io/badge/HTML5-0D1117?style=flat-square&logo=html5&logoColor=2DD4BF" alt="HTML5"/>
-      <img src="https://img.shields.io/badge/CSS3-0D1117?style=flat-square&logo=css3&logoColor=2DD4BF" alt="CSS3"/>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Backend</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/FastAPI-0D1117?style=flat-square&logo=fastapi&logoColor=38BDF8" alt="FastAPI"/>
-      <img src="https://img.shields.io/badge/Node.js-0D1117?style=flat-square&logo=nodedotjs&logoColor=38BDF8" alt="Node.js"/>
-      <img src="https://img.shields.io/badge/Django-0D1117?style=flat-square&logo=django&logoColor=38BDF8" alt="Django"/>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>AI / ML</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/PyTorch-0D1117?style=flat-square&logo=pytorch&logoColor=2DD4BF" alt="PyTorch"/>
-      <img src="https://img.shields.io/badge/TensorFlow-0D1117?style=flat-square&logo=tensorflow&logoColor=2DD4BF" alt="TensorFlow"/>
-      <img src="https://img.shields.io/badge/Scikit--learn-0D1117?style=flat-square&logo=scikitlearn&logoColor=2DD4BF" alt="Scikit-learn"/>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Databases</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/PostgreSQL-0D1117?style=flat-square&logo=postgresql&logoColor=38BDF8" alt="PostgreSQL"/>
-      <img src="https://img.shields.io/badge/MongoDB-0D1117?style=flat-square&logo=mongodb&logoColor=38BDF8" alt="MongoDB"/>
-      <img src="https://img.shields.io/badge/Supabase-0D1117?style=flat-square&logo=supabase&logoColor=38BDF8" alt="Supabase"/>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Tools</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/Git-0D1117?style=flat-square&logo=git&logoColor=2DD4BF" alt="Git"/>
-      <img src="https://img.shields.io/badge/GitHub-0D1117?style=flat-square&logo=github&logoColor=2DD4BF" alt="GitHub"/>
-      <img src="https://img.shields.io/badge/Docker-0D1117?style=flat-square&logo=docker&logoColor=2DD4BF" alt="Docker"/>
-      <img src="https://img.shields.io/badge/Linux-0D1117?style=flat-square&logo=linux&logoColor=2DD4BF" alt="Linux"/>
-      <img src="https://img.shields.io/badge/Postman-0D1117?style=flat-square&logo=postman&logoColor=2DD4BF" alt="Postman"/>
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <a href="#programming-languages"><img src="https://img.shields.io/badge/Languages-161B22?style=flat-square" alt="Languages"/></a>
+  <a href="#frontend-development"><img src="https://img.shields.io/badge/Frontend-161B22?style=flat-square" alt="Frontend"/></a>
+  <a href="#backend-development"><img src="https://img.shields.io/badge/Backend-161B22?style=flat-square" alt="Backend"/></a>
+  <a href="#ai--machine-learning"><img src="https://img.shields.io/badge/AI_/_ML-161B22?style=flat-square" alt="AI / ML"/></a>
+  <a href="#databases--storage"><img src="https://img.shields.io/badge/Databases-161B22?style=flat-square" alt="Databases"/></a>
+  <a href="#developer-tools--infrastructure"><img src="https://img.shields.io/badge/Tools-161B22?style=flat-square" alt="Tools"/></a>
+</div>
+
+<br/>
+
+<div align="center">
+  <img src="assets/tech-stack.svg" alt="Technology Ecosystem Overview" width="100%"/>
+</div>
+
+<details>
+  <summary>Browse by Category &amp; Official Documentation</summary>
+  <br/>
+
+### Programming Languages
+
+<div align="center">
+  <img src="assets/tech/languages.svg" alt="Programming Languages" width="100%"/>
+</div>
+
+<sub>Docs: <a href="https://docs.python.org/3/">Python</a> &nbsp;·&nbsp; <a href="https://docs.oracle.com/en/java/">Java</a> &nbsp;·&nbsp; <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">JavaScript</a> &nbsp;·&nbsp; <a href="https://www.typescriptlang.org/docs/">TypeScript</a> &nbsp;·&nbsp; <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML5</a> &nbsp;·&nbsp; <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS3</a></sub>
+
+### Frontend Development
+
+<div align="center">
+  <img src="assets/tech/frontend.svg" alt="Frontend Development" width="100%"/>
+</div>
+
+<sub>Docs: <a href="https://react.dev/">React</a> &nbsp;·&nbsp; <a href="https://nextjs.org/docs">Next.js</a> &nbsp;·&nbsp; <a href="https://tailwindcss.com/docs">Tailwind CSS</a> &nbsp;·&nbsp; <a href="https://vite.dev/guide/">Vite</a></sub>
+
+### Backend Development
+
+<div align="center">
+  <img src="assets/tech/backend.svg" alt="Backend Development" width="100%"/>
+</div>
+
+<sub>Docs: <a href="https://fastapi.tiangolo.com/">FastAPI</a> &nbsp;·&nbsp; <a href="https://nodejs.org/docs/latest/api/">Node.js</a> &nbsp;·&nbsp; <a href="https://expressjs.com/">Express.js</a> &nbsp;·&nbsp; <a href="https://docs.djangoproject.com/">Django</a></sub>
+
+### AI / Machine Learning
+
+<div align="center">
+  <img src="assets/tech/ai_ml.svg" alt="AI / Machine Learning" width="100%"/>
+</div>
+
+<sub>Docs: <a href="https://pytorch.org/docs/stable/index.html">PyTorch</a> &nbsp;·&nbsp; <a href="https://www.tensorflow.org/api_docs">TensorFlow</a> &nbsp;·&nbsp; <a href="https://scikit-learn.org/stable/">Scikit-learn</a> &nbsp;·&nbsp; <a href="https://numpy.org/doc/">NumPy</a> &nbsp;·&nbsp; <a href="https://pandas.pydata.org/docs/">Pandas</a></sub>
+
+### Databases & Storage
+
+<div align="center">
+  <img src="assets/tech/databases.svg" alt="Databases & Storage" width="100%"/>
+</div>
+
+<sub>Docs: <a href="https://www.postgresql.org/docs/">PostgreSQL</a> &nbsp;·&nbsp; <a href="https://www.mongodb.com/docs/">MongoDB</a> &nbsp;·&nbsp; <a href="https://dev.mysql.com/doc/">MySQL</a> &nbsp;·&nbsp; <a href="https://supabase.com/docs">Supabase</a></sub>
+
+### Developer Tools & Infrastructure
+
+<div align="center">
+  <img src="assets/tech/tools.svg" alt="Developer Tools & Infrastructure" width="100%"/>
+</div>
+
+<sub>Docs: <a href="https://git-scm.com/doc">Git</a> &nbsp;·&nbsp; <a href="https://docs.github.com/">GitHub</a> &nbsp;·&nbsp; <a href="https://docs.docker.com/">Docker</a> &nbsp;·&nbsp; <a href="https://docs.kernel.org/">Linux</a> &nbsp;·&nbsp; <a href="https://learning.postman.com/docs/">Postman</a></sub>
+
+</details>
 
 ---
 

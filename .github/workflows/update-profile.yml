@@ -46,6 +46,8 @@ jobs:
           python scripts/fetch_github_data.py
           python scripts/generate_header.py
           python scripts/generate_about.py
+          python scripts/generate_current_focus.py
+          python scripts/generate_tech_stack.py
           python scripts/generate_stats.py
           python scripts/generate_contributions.py
           python scripts/generate_languages.py
@@ -60,6 +62,8 @@ jobs:
               'assets/about/terminal.svg',
               'assets/about/profile_cards.svg',
               'assets/about/developer_status.svg',
+              'assets/current-focus.svg',
+              'assets/tech-stack.svg',
               'assets/stats.svg',
               'assets/contributions.svg',
               'assets/activity.svg',
