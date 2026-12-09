@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = ROOT_DIR / "assets"
+ABOUT_ASSETS_DIR = ASSETS_DIR / "about"
 DATA_DIR = ROOT_DIR / "data"
 STATS_FILE = DATA_DIR / "github_stats.json"
 README_FILE = ROOT_DIR / "README.md"

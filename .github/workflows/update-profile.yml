@@ -45,6 +45,7 @@ jobs:
         run: |
           python scripts/fetch_github_data.py
           python scripts/generate_header.py
+          python scripts/generate_about.py
           python scripts/generate_stats.py
           python scripts/generate_contributions.py
           python scripts/generate_languages.py
@@ -56,6 +57,9 @@ jobs:
           import pathlib, xml.etree.ElementTree as ET
           svgs = [
               'assets/header.svg',
+              'assets/about/terminal.svg',
+              'assets/about/profile_cards.svg',
+              'assets/about/developer_status.svg',
               'assets/stats.svg',
               'assets/contributions.svg',
               'assets/activity.svg',

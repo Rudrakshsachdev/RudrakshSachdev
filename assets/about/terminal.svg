@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 355" width="100%" height="355" role="img" aria-label="Interactive Developer Terminal">
+  <defs>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <pattern id="term-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#30363D" stroke-width="0.5" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="#000000" stroke-width="1" stroke-opacity="0.14"/>
+    </pattern>
+    <filter id="glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+    .title { font-size: 12px; fill: #94A3B8; }
+    .cmd { font-size: 13.5px; font-weight: 700; fill: #38BDF8; }
+    .prompt { font-size: 13.5px; font-weight: 700; fill: #2DD4BF; }
+    .out { font-size: 13px; fill: #F8FAFC; }
+    .muted { font-size: 13px; fill: #94A3B8; }
+    .tag { font-size: 12px; font-weight: 600; fill: #2DD4BF; }
+    .cursor { fill: #38BDF8; animation: blink 1s step-end infinite; }
+    .b1 { opacity: 0; animation: fadeIn 0.5s ease forwards 0.2s; }
+    .b2 { opacity: 0; animation: fadeIn 0.5s ease forwards 0.9s; }
+    .b3 { opacity: 0; animation: fadeIn 0.5s ease forwards 1.6s; }
+    .b4 { opacity: 0; animation: fadeIn 0.5s ease forwards 2.3s; }
+    .b5 { opacity: 0; animation: fadeIn 0.4s ease forwards 2.9s; }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+  </style>
+
+  <!-- Terminal Frame -->
+  <rect width="1180" height="355" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <rect width="1180" height="355" rx="12" fill="url(#term-grid)"/>
+  <rect width="1180" height="355" rx="12" fill="url(#scanlines)"/>
+  <rect x="1" y="1" width="1178" height="2" rx="1" fill="url(#accent-grad)" opacity="0.65"/>
+
+  <!-- macOS Title Bar -->
+  <rect x="1" y="2" width="1178" height="36" rx="11" fill="#161B22"/>
+  <line x1="1" y1="38" x2="1179" y2="38" stroke="#30363D" stroke-width="1"/>
+  <circle cx="24" cy="20" r="5.5" fill="#EF4444"/>
+  <circle cx="44" cy="20" r="5.5" fill="#F59E0B"/>
+  <circle cx="64" cy="20" r="5.5" fill="#10B981"/>
+  <text x="590" y="24" text-anchor="middle" class="mono title">rudraksh@dev: ~/about-me — zsh</text>
+
+  <!-- Left Column: whoami + about.txt -->
+  <g class="b1" transform="translate(28, 66)">
+    <text x="0" y="0" class="mono prompt">$</text>
+    <text x="16" y="0" class="mono cmd">whoami</text>
+    <text x="0" y="24" class="mono out" font-weight="700">Rudraksh Sachdeva</text>
+    <text x="0" y="44" class="mono muted">Full-Stack &amp; AI/ML Engineer</text>
+  </g>
+
+  <g class="b2" transform="translate(28, 152)">
+    <text x="0" y="0" class="mono prompt">$</text>
+    <text x="16" y="0" class="mono cmd">cat about.txt</text>
+    <text x="0" y="24" class="mono out">Building scalable applications.</text>
+    <text x="0" y="44" class="mono out">Exploring intelligent systems.</text>
+    <text x="0" y="64" class="mono out">Engineering practical solutions.</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="575" y1="54" x2="575" y2="305" stroke="#30363D" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Right Column: current_role + interests -->
+  <g class="b3" transform="translate(605, 66)">
+    <text x="0" y="0" class="mono prompt">$</text>
+    <text x="16" y="0" class="mono cmd">current_role</text>
+    <text x="0" y="24" class="mono out" font-weight="700">Full-Stack &amp; Service Engineer Intern at Hanku.ai</text>
+    <text x="0" y="44" class="mono muted">Production LMS &amp; scalable web services</text>
+  </g>
+
+  <g class="b4" transform="translate(605, 152)">
+    <text x="0" y="0" class="mono prompt">$</text>
+    <text x="16" y="0" class="mono cmd">interests</text>
+    <text x="0" y="26" class="mono tag">&#9656; Artificial Intelligence &amp; Machine Learning</text>
+    <text x="0" y="48" class="mono tag">&#9656; Backend Engineering &amp; System Design</text>
+    <text x="0" y="70" class="mono tag">&#9656; Full-Stack Development</text>
+    <text x="0" y="92" class="mono tag">&#9656; Research &amp; Automation</text>
+  </g>
+
+  <!-- Bottom Active Prompt -->
+  <g class="b5" transform="translate(28, 326)">
+    <text x="0" y="0" class="mono prompt">$</text>
+    <text x="16" y="0" class="mono muted">ready_for_engineering_challenges</text>
+    <rect x="290" y="-12" width="8" height="16" rx="1" class="cursor"/>
+  </g>
+</svg>

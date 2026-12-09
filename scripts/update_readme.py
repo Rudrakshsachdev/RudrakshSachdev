@@ -76,15 +76,27 @@ def build_readme(data: dict) -> str:
 
 ## About Me
 
-```yaml
-name: {dev['name']}
-degree: {dev['degree']} ({dev['specialization']})
-university: {dev['university']}
-current_role: {dev['role']}
-focus: AI/ML, Backend Engineering, Full-Stack Systems, Automation & Research
-```
+<div align="center">
+  <a href="#about-me"><img src="https://img.shields.io/badge/About-0D1117?style=flat-square&logo=gnubash&logoColor=38BDF8" alt="About"/></a>
+  <a href="#current-focus"><img src="https://img.shields.io/badge/Current_Role-0D1117?style=flat-square&logo=briefcase&logoColor=2DD4BF" alt="Current Role"/></a>
+  <a href="#tech-stack"><img src="https://img.shields.io/badge/Tech_Stack-0D1117?style=flat-square&logo=stackblitz&logoColor=38BDF8" alt="Tech Stack"/></a>
+  <a href="#featured-projects"><img src="https://img.shields.io/badge/Projects-0D1117?style=flat-square&logo=git&logoColor=2DD4BF" alt="Projects"/></a>
+  <a href="#connect-with-me"><img src="https://img.shields.io/badge/Contact-0D1117?style=flat-square&logo=protonmail&logoColor=38BDF8" alt="Contact"/></a>
+</div>
 
-I build production web platforms, backend services, and applied AI/ML systems. Currently working as a **{dev['role']}**, focusing on scalable architectures, developer tooling, and reliable software delivery.
+<br/>
+
+<div align="center">
+  <img src="assets/about/terminal.svg" alt="Interactive Developer Terminal" width="100%"/>
+  <br/><br/>
+  <img src="assets/about/profile_cards.svg" alt="Developer Identity Cards" width="100%"/>
+  <br/><br/>
+  <a href="{dev['github']}"><img src="assets/about/developer_status.svg" alt="Developer Status" width="100%"/></a>
+</div>
+
+<p align="center">
+  <a href="{dev['github']}">GitHub Profile</a> &nbsp;·&nbsp; <a href="{dev['portfolio']}">Developer Portfolio</a>
+</p>
 
 ---
 

@@ -6,15 +6,27 @@
 
 ## About Me
 
-```yaml
-name: Rudraksh Sachdeva
-degree: B.Tech Computer Science & Engineering (Artificial Intelligence & Machine Learning)
-university: IILM University, Gurugram
-current_role: Full-Stack & Service Engineer Intern at Hanku.ai
-focus: AI/ML, Backend Engineering, Full-Stack Systems, Automation & Research
-```
+<div align="center">
+  <a href="#about-me"><img src="https://img.shields.io/badge/About-0D1117?style=flat-square&logo=gnubash&logoColor=38BDF8" alt="About"/></a>
+  <a href="#current-focus"><img src="https://img.shields.io/badge/Current_Role-0D1117?style=flat-square&logo=briefcase&logoColor=2DD4BF" alt="Current Role"/></a>
+  <a href="#tech-stack"><img src="https://img.shields.io/badge/Tech_Stack-0D1117?style=flat-square&logo=stackblitz&logoColor=38BDF8" alt="Tech Stack"/></a>
+  <a href="#featured-projects"><img src="https://img.shields.io/badge/Projects-0D1117?style=flat-square&logo=git&logoColor=2DD4BF" alt="Projects"/></a>
+  <a href="#connect-with-me"><img src="https://img.shields.io/badge/Contact-0D1117?style=flat-square&logo=protonmail&logoColor=38BDF8" alt="Contact"/></a>
+</div>
 
-I build production web platforms, backend services, and applied AI/ML systems. Currently working as a **Full-Stack & Service Engineer Intern at Hanku.ai**, focusing on scalable architectures, developer tooling, and reliable software delivery.
+<br/>
+
+<div align="center">
+  <img src="assets/about/terminal.svg" alt="Interactive Developer Terminal" width="100%"/>
+  <br/><br/>
+  <img src="assets/about/profile_cards.svg" alt="Developer Identity Cards" width="100%"/>
+  <br/><br/>
+  <a href="https://github.com/Rudrakshsachdev"><img src="assets/about/developer_status.svg" alt="Developer Status" width="100%"/></a>
+</div>
+
+<p align="center">
+  <a href="https://github.com/Rudrakshsachdev">GitHub Profile</a> &nbsp;·&nbsp; <a href="https://rudrakshsachdeva.vercel.app/">Developer Portfolio</a>
+</p>
 
 ---
 
