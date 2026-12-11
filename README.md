@@ -150,42 +150,82 @@
 
 ## Featured Projects
 
+<div align="center">
+
+  <a href="#featured-projects"><img src="https://img.shields.io/badge/All_Projects-161B22?style=flat-square" alt="All Projects"/></a>
+
+  <a href="#ai--ml-projects"><img src="https://img.shields.io/badge/AI_%2F_ML-161B22?style=flat-square" alt="AI / ML"/></a>
+
+  <a href="#full-stack-projects"><img src="https://img.shields.io/badge/Full--Stack-161B22?style=flat-square" alt="Full-Stack"/></a>
+
+  <a href="#research--iot"><img src="https://img.shields.io/badge/Research_%2F_IoT-161B22?style=flat-square" alt="Research"/></a>
+
+</div>
+
+
+
+<div align="center">
+  <a href="https://github.com/Rudrakshsachdev/PromptFence"><img src="assets/projects/promptfence.svg" alt="PromptFence Spotlight" width="100%"/></a>
+</div>
+
+<details>
+  <summary>View PromptFence Architecture &amp; Links</summary>
+  <br/>
+  <div align="center">
+    <img src="assets/architecture/promptfence-architecture.svg" alt="PromptFence Architecture" width="100%"/>
+  </div>
+  <p align="center">
+    <a href="https://github.com/Rudrakshsachdev/PromptFence">View Repository</a>
+  </p>
+</details>
+
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/Rudrakshsachdev/PromptFence"><strong>PromptFence</strong></a><br/>
-      <sub>Engineering project built with modern tooling.</sub><br/><br/>
-      <code>TypeScript</code> &nbsp;|&nbsp; &#9733; 0
+      <a href="https://github.com/Rudrakshsachdev/DescriptAI"><img src="assets/projects/descriptai.svg" alt="DescriptAI" width="100%"/></a>
+      <details>
+        <summary>Architecture &amp; Links</summary>
+        <img src="assets/architecture/descriptai-architecture.svg" alt="DescriptAI Architecture" width="100%"/>
+        <p><a href="https://github.com/Rudrakshsachdev/DescriptAI">View Repository</a></p>
+      </details>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/Rudrakshsachdev/DescriptAI"><strong>DescriptAI</strong></a><br/>
-      <sub>Engineering project built with modern tooling.</sub><br/><br/>
-      <code>Python</code> &nbsp;|&nbsp; &#9733; 0
+      <a href="https://github.com/Rudrakshsachdev/IILM_FacultyConnect"><img src="assets/projects/faculty-connect.svg" alt="IILM_FacultyConnect" width="100%"/></a>
+      <details>
+        <summary>Architecture &amp; Links</summary>
+        <img src="assets/architecture/faculty-connect-architecture.svg" alt="IILM_FacultyConnect Architecture" width="100%"/>
+        <p><a href="https://github.com/Rudrakshsachdev/IILM_FacultyConnect">View Repository</a></p>
+      </details>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/Rudrakshsachdev/IILM_FacultyConnect"><strong>IILM_FacultyConnect</strong></a><br/>
-      <sub>Engineering project built with modern tooling.</sub><br/><br/>
-      <code>HTML</code> &nbsp;|&nbsp; &#9733; 1
+      <a href="https://github.com/Rudrakshsachdev/IILM_AssignFlow"><img src="assets/projects/assignflow.svg" alt="IILM_AssignFlow" width="100%"/></a>
+      <details>
+        <summary>Architecture &amp; Links</summary>
+        <img src="assets/architecture/assignflow-architecture.svg" alt="IILM_AssignFlow Architecture" width="100%"/>
+        <p><a href="https://github.com/Rudrakshsachdev/IILM_AssignFlow">View Repository</a> &nbsp;·&nbsp; <a href="https://iilmassignflow.vercel.app">Live Demo</a></p>
+      </details>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/Rudrakshsachdev/IILM_AssignFlow"><strong>IILM_AssignFlow</strong></a><br/>
-      <sub>Engineering project built with modern tooling.</sub><br/><br/>
-      <code>JavaScript</code> &nbsp;|&nbsp; &#9733; 0
+      <a href="https://github.com/Rudrakshsachdev/CoE-AI"><img src="assets/projects/coe-ai.svg" alt="CoE-AI" width="100%"/></a>
+      <details>
+        <summary>Architecture &amp; Links</summary>
+        <img src="assets/architecture/coe-ai-architecture.svg" alt="CoE-AI Architecture" width="100%"/>
+        <p><a href="https://github.com/Rudrakshsachdev/CoE-AI">View Repository</a> &nbsp;·&nbsp; <a href="https://aignitetech.vercel.app">Live Demo</a></p>
+      </details>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/Rudrakshsachdev/CoE-AI"><strong>CoE-AI</strong></a><br/>
-      <sub>Engineering project built with modern tooling.</sub><br/><br/>
-      <code>JavaScript</code> &nbsp;|&nbsp; &#9733; 0
+      <a href="https://github.com/Rudrakshsachdev/Smart-Safety-System"><img src="assets/projects/smart-safety.svg" alt="Smart-Safety-System" width="100%"/></a>
+      <details>
+        <summary>Architecture &amp; Links</summary>
+        <img src="assets/architecture/smart-safety-architecture.svg" alt="Smart-Safety-System Architecture" width="100%"/>
+        <p><a href="https://github.com/Rudrakshsachdev/Smart-Safety-System">View Repository</a></p>
+      </details>
     </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Rudrakshsachdev/Smart-Safety-System"><strong>Smart-Safety-System</strong></a><br/>
-      <sub>Arduino-based fire and gas detection system with Bluetooth alerts.</sub><br/><br/>
-      <code>C++</code> &nbsp;|&nbsp; &#9733; 0
-    </td>
+    <td width="50%"></td>
   </tr>
 </table>
 

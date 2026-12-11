@@ -44,10 +44,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts/fetch_github_data.py
+          python scripts/fetch_projects.py
           python scripts/generate_header.py
           python scripts/generate_about.py
           python scripts/generate_current_focus.py
           python scripts/generate_tech_stack.py
+          python scripts/generate_architecture.py
+          python scripts/generate_project_cards.py
           python scripts/generate_stats.py
           python scripts/generate_contributions.py
           python scripts/generate_languages.py

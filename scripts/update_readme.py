@@ -13,45 +13,68 @@ if str(ROOT_DIR) not in sys.path:
 import config
 
 
-def select_featured_repos(repos: list[dict]) -> list[dict]:
-    """Select featured repositories in configured order, falling back to top pushed repos."""
-    by_name = {r["name"]: r for r in repos}
-    selected: list[dict] = []
-    for name in config.FEATURED_REPOS:
-        if name in by_name:
-            selected.append(by_name[name])
-    if len(selected) < 4:
-        for r in repos:
-            if r not in selected and not r.get("fork"):
-                selected.append(r)
-            if len(selected) >= 4:
-                break
-    return selected[:6]
+def generate_featured_projects_section() -> str:
+    if not config.FEATURED_PROJECTS_FILE.exists():
+        return "<sub>Featured projects data not yet generated.</sub>"
+    data = json.loads(config.FEATURED_PROJECTS_FILE.read_text(encoding="utf-8"))
+    projects = data.get("projects", [])
+    spotlight = next((p for p in projects if p.get("spotlight")), None)
+    others = [p for p in projects if not p.get("spotlight")]
 
+    parts = [
+        '<div align="center">',
+        '  <a href="#featured-projects"><img src="https://img.shields.io/badge/All_Projects-161B22?style=flat-square" alt="All Projects"/></a>',
+        '  <a href="#ai--ml-projects"><img src="https://img.shields.io/badge/AI_%2F_ML-161B22?style=flat-square" alt="AI / ML"/></a>',
+        '  <a href="#full-stack-projects"><img src="https://img.shields.io/badge/Full--Stack-161B22?style=flat-square" alt="Full-Stack"/></a>',
+        '  <a href="#research--iot"><img src="https://img.shields.io/badge/Research_%2F_IoT-161B22?style=flat-square" alt="Research"/></a>',
+        '</div>',
+        "",
+    ]
 
-def render_featured_projects(repos: list[dict]) -> str:
-    selected = select_featured_repos(repos)
+    if spotlight:
+        s_slug = spotlight["slug"]
+        s_url = spotlight["url"]
+        parts.append(
+            f"""<div align="center">
+  <a href="{s_url}"><img src="assets/projects/{s_slug}.svg" alt="{spotlight['name']} Spotlight" width="100%"/></a>
+</div>
+
+<details>
+  <summary>View {spotlight['name']} Architecture &amp; Links</summary>
+  <br/>
+  <div align="center">
+    <img src="assets/architecture/{s_slug}-architecture.svg" alt="{spotlight['name']} Architecture" width="100%"/>
+  </div>
+  <p align="center">
+    <a href="{s_url}">View Repository</a>
+  </p>
+</details>"""
+        )
+
     rows = []
-    for i in range(0, len(selected), 2):
-        pair = selected[i : i + 2]
+    for i in range(0, len(others), 2):
+        pair = others[i : i + 2]
         cells = []
-        for r in pair:
-            name = r["name"]
-            url = r["url"]
-            desc = r["description"] or "Engineering project built with modern tooling."
-            lang = r["language"] or "Multi-language"
-            stars = r["stars"]
+        for p_item in pair:
+            slug = p_item["slug"]
+            url = p_item["url"]
+            demo = f' &nbsp;·&nbsp; <a href="{p_item["homepage"]}">Live Demo</a>' if p_item.get("homepage") else ""
             cells.append(
                 f"""    <td width="50%" valign="top">
-      <a href="{url}"><strong>{name}</strong></a><br/>
-      <sub>{desc}</sub><br/><br/>
-      <code>{lang}</code> &nbsp;|&nbsp; &#9733; {stars}
+      <a href="{url}"><img src="assets/projects/{slug}.svg" alt="{p_item['name']}" width="100%"/></a>
+      <details>
+        <summary>Architecture &amp; Links</summary>
+        <img src="assets/architecture/{slug}-architecture.svg" alt="{p_item['name']} Architecture" width="100%"/>
+        <p><a href="{url}">View Repository</a>{demo}</p>
+      </details>
     </td>"""
             )
         if len(cells) == 1:
             cells.append('    <td width="50%"></td>')
         rows.append("  <tr>\n" + "\n".join(cells) + "\n  </tr>")
-    return "<table>\n" + "\n".join(rows) + "\n</table>"
+
+    parts.append("<table>\n" + "\n".join(rows) + "\n</table>")
+    return "\n\n".join(parts)
 
 
 def render_focus_links() -> str:
@@ -124,7 +147,7 @@ def build_readme(data: dict) -> str:
     total_commits = contrib.get("total_commits")
     commits_str = f"{total_commits:,}" if total_commits is not None else "Pending token"
 
-    featured_table = render_featured_projects(repos)
+    featured_table = generate_featured_projects_section()
     focus_links = render_focus_links()
     tech_stack_md = render_tech_stack_section()
 

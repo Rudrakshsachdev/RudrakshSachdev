@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 116" width="100%" height="116" role="img" aria-label="IILM_AssignFlow Architecture">
+  <defs>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      .lbl { font-size: 11px; font-weight: 700; fill: #94A3B8; letter-spacing: 1.1px; }
+      .step { font-size: 12px; font-weight: 600; fill: #F8FAFC; }
+    </style>
+  </defs>
+  <rect width="1120" height="116" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
+  <text x="30" y="26" class="mono lbl">ARCHITECTURE // IILM_ASSIGNFLOW</text>
+  <g transform="translate(30.0, 42)">
+    <rect width="176" height="52" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+    <rect x="0" y="0" width="176" height="2.5" rx="1.25" fill="#38BDF8"/>
+    <text x="88.0" y="31" text-anchor="middle" class="mono step">React UI</text>
+  </g>
+  <line x1="210.0" y1="68.0" x2="245.0" y2="68.0" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/><polygon points="245.0,64.0 251.0,68.0 245.0,72.0" fill="#2DD4BF"/>
+  <g transform="translate(251.0, 42)">
+    <rect width="176" height="52" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+    <rect x="0" y="0" width="176" height="2.5" rx="1.25" fill="#2DD4BF"/>
+    <text x="88.0" y="31" text-anchor="middle" class="mono step">REST API</text>
+  </g>
+  <line x1="431.0" y1="68.0" x2="466.0" y2="68.0" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/><polygon points="466.0,64.0 472.0,68.0 466.0,72.0" fill="#2DD4BF"/>
+  <g transform="translate(472.0, 42)">
+    <rect width="176" height="52" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+    <rect x="0" y="0" width="176" height="2.5" rx="1.25" fill="#38BDF8"/>
+    <text x="88.0" y="31" text-anchor="middle" class="mono step">Auth Layer</text>
+  </g>
+  <line x1="652.0" y1="68.0" x2="687.0" y2="68.0" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/><polygon points="687.0,64.0 693.0,68.0 687.0,72.0" fill="#2DD4BF"/>
+  <g transform="translate(693.0, 42)">
+    <rect width="176" height="52" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+    <rect x="0" y="0" width="176" height="2.5" rx="1.25" fill="#2DD4BF"/>
+    <text x="88.0" y="31" text-anchor="middle" class="mono step">Workflow Engine</text>
+  </g>
+  <line x1="873.0" y1="68.0" x2="908.0" y2="68.0" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/><polygon points="908.0,64.0 914.0,68.0 908.0,72.0" fill="#2DD4BF"/>
+  <g transform="translate(914.0, 42)">
+    <rect width="176" height="52" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+    <rect x="0" y="0" width="176" height="2.5" rx="1.25" fill="#38BDF8"/>
+    <text x="88.0" y="31" text-anchor="middle" class="mono step">Storage</text>
+  </g>
+</svg>
