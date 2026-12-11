@@ -1,0 +1,230 @@
+{
+  "generated_at": "2026-12-11T14:03:41.245022+00:00",
+  "username": "Rudrakshsachdev",
+  "projects": [
+    {
+      "name": "PromptFence",
+      "slug": "promptfence",
+      "category": "AI / ML",
+      "spotlight": true,
+      "tagline": "AI Application Security Testing Lab & LLM Firewall Sandbox",
+      "problem": "LLM applications are vulnerable to prompt injection, jailbreaks, and unsafe tool-use boundaries.",
+      "solution": "Built an automated red-teaming and evaluation sandbox with TypeScript UI, FastAPI backend, and containerized test runners.",
+      "tech_stack": [
+        "typescript",
+        "python",
+        "fastapi",
+        "docker"
+      ],
+      "architecture": [
+        "Test Suite UI",
+        "FastAPI Runner",
+        "Prompt Mutator",
+        "Target LLM",
+        "Security Report"
+      ],
+      "url": "https://github.com/Rudrakshsachdev/PromptFence",
+      "homepage": "",
+      "languages": {
+        "TypeScript": 1092315,
+        "Python": 641999,
+        "CSS": 4907,
+        "Dockerfile": 3848,
+        "Makefile": 1701,
+        "JavaScript": 1377,
+        "Shell": 912,
+        "Mako": 636
+      },
+      "activity": {
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "pushed_at": "2026-11-20",
+        "primary_language": "TypeScript"
+      }
+    },
+    {
+      "name": "DescriptAI",
+      "slug": "descriptai",
+      "category": "AI / ML",
+      "spotlight": false,
+      "tagline": "Deep Learning E-Commerce Product Description Generator",
+      "problem": "Manual product copywriting is slow and often lacks factual consistency with structured technical specs.",
+      "solution": "Engineered an end-to-end neural text generation pipeline translating structured attributes into grounded descriptions.",
+      "tech_stack": [
+        "python",
+        "pytorch",
+        "typescript",
+        "docker"
+      ],
+      "architecture": [
+        "Spec Input",
+        "Preprocessing",
+        "PyTorch Model",
+        "Postprocessing",
+        "Product Copy"
+      ],
+      "url": "https://github.com/Rudrakshsachdev/DescriptAI",
+      "homepage": "",
+      "languages": {
+        "Python": 555713,
+        "TypeScript": 136718,
+        "Jupyter Notebook": 16939,
+        "CSS": 1133,
+        "Dockerfile": 960,
+        "JavaScript": 227
+      },
+      "activity": {
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "pushed_at": "2026-11-19",
+        "primary_language": "Python"
+      }
+    },
+    {
+      "name": "IILM_FacultyConnect",
+      "slug": "faculty-connect",
+      "category": "Full-Stack",
+      "spotlight": false,
+      "tagline": "Role-Based University Faculty & Student Engagement Portal",
+      "problem": "Campus academic consultations and faculty scheduling lacked a unified digital queue and role-based workflow.",
+      "solution": "Architected a full-stack portal with role-based dashboards, authentication, and appointment scheduling pipelines.",
+      "tech_stack": [
+        "python",
+        "django",
+        "javascript",
+        "html5"
+      ],
+      "architecture": [
+        "Web Client",
+        "Auth & RBAC",
+        "Django Views",
+        "Scheduler",
+        "Database"
+      ],
+      "url": "https://github.com/Rudrakshsachdev/IILM_FacultyConnect",
+      "homepage": "",
+      "languages": {
+        "HTML": 970324,
+        "CSS": 216272,
+        "Python": 198683,
+        "JavaScript": 120481,
+        "Shell": 205,
+        "Procfile": 34
+      },
+      "activity": {
+        "stars": 1,
+        "forks": 0,
+        "open_issues": 0,
+        "pushed_at": "2026-01-27",
+        "primary_language": "HTML"
+      }
+    },
+    {
+      "name": "IILM_AssignFlow",
+      "slug": "assignflow",
+      "category": "Full-Stack",
+      "spotlight": false,
+      "tagline": "Academic Assignment Workflow & Submission Automation Platform",
+      "problem": "Tracking assignment distribution, student submissions, and grading records manually creates administrative overhead.",
+      "solution": "Built a deployed React + Python platform automating task lifecycle, submission tracking, and faculty review.",
+      "tech_stack": [
+        "react",
+        "javascript",
+        "python",
+        "css"
+      ],
+      "architecture": [
+        "React UI",
+        "REST API",
+        "Auth Layer",
+        "Workflow Engine",
+        "Storage"
+      ],
+      "url": "https://github.com/Rudrakshsachdev/IILM_AssignFlow",
+      "homepage": "https://iilmassignflow.vercel.app",
+      "languages": {
+        "JavaScript": 286289,
+        "Python": 135484,
+        "CSS": 108284,
+        "HTML": 7187
+      },
+      "activity": {
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "pushed_at": "2026-03-30",
+        "primary_language": "JavaScript"
+      }
+    },
+    {
+      "name": "CoE-AI",
+      "slug": "coe-ai",
+      "category": "Full-Stack",
+      "spotlight": false,
+      "tagline": "Centre of Excellence in AI & Aignite Community Platform",
+      "problem": "Student engineering chapters needed a central hub for symposia, workshops, and project showcases.",
+      "solution": "Developed a modular React + Vite web application showcasing technical events, initiatives, and community projects.",
+      "tech_stack": [
+        "react",
+        "vite",
+        "javascript",
+        "css"
+      ],
+      "architecture": [
+        "Vite Bundle",
+        "React Router",
+        "UI Components",
+        "Event Data",
+        "Static Host"
+      ],
+      "url": "https://github.com/Rudrakshsachdev/CoE-AI",
+      "homepage": "https://aignitetech.vercel.app",
+      "languages": {
+        "JavaScript": 81956,
+        "CSS": 70955,
+        "HTML": 413
+      },
+      "activity": {
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "pushed_at": "2026-03-28",
+        "primary_language": "JavaScript"
+      }
+    },
+    {
+      "name": "Smart-Safety-System",
+      "slug": "smart-safety",
+      "category": "Research",
+      "spotlight": false,
+      "tagline": "Arduino IoT Fire & Gas Hazard Detection with Bluetooth Alerts",
+      "problem": "Residential and industrial spaces require low-latency local hazard detection with immediate wireless alerting.",
+      "solution": "Programmed an embedded C++ controller integrating MQ-135 gas and IR flame sensors with buzzer and Bluetooth alerts.",
+      "tech_stack": [
+        "linux",
+        "git"
+      ],
+      "architecture": [
+        "MQ-135 & IR",
+        "Arduino MCU",
+        "Threshold Logic",
+        "Buzzer/OLED",
+        "Bluetooth Alert"
+      ],
+      "url": "https://github.com/Rudrakshsachdev/Smart-Safety-System",
+      "homepage": "",
+      "languages": {
+        "C++": 1993
+      },
+      "activity": {
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "pushed_at": "2025-04-22",
+        "primary_language": "C++"
+      }
+    }
+  ]
+}

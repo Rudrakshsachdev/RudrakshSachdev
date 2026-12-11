@@ -8,6 +8,7 @@ ABOUT_ASSETS_DIR = ASSETS_DIR / "about"
 TECH_ASSETS_DIR = ASSETS_DIR / "tech"
 DATA_DIR = ROOT_DIR / "data"
 STATS_FILE = DATA_DIR / "github_stats.json"
+FEATURED_PROJECTS_FILE = DATA_DIR / "featured_projects.json"
 README_FILE = ROOT_DIR / "README.md"
 
 GITHUB_USERNAME = "Rudrakshsachdev"
