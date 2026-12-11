@@ -51,6 +51,9 @@ jobs:
           python scripts/generate_tech_stack.py
           python scripts/generate_architecture.py
           python scripts/generate_project_cards.py
+          python scripts/generate_terminal.py
+          python scripts/generate_contact.py
+          python scripts/generate_footer.py
           python scripts/generate_stats.py
           python scripts/generate_contributions.py
           python scripts/generate_languages.py
@@ -67,6 +70,11 @@ jobs:
               'assets/about/developer_status.svg',
               'assets/current-focus.svg',
               'assets/tech-stack.svg',
+              'assets/terminal/developer-terminal.svg',
+              'assets/contact/github.svg',
+              'assets/contact/linkedin.svg',
+              'assets/contact/portfolio.svg',
+              'assets/footer/profile-footer.svg',
               'assets/stats.svg',
               'assets/contributions.svg',
               'assets/activity.svg',

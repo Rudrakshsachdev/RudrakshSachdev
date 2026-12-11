@@ -233,26 +233,42 @@
 
 ## Developer Terminal
 
-```bash
-$ whoami
-Rudraksh Sachdeva — Full-Stack & Service Engineer Intern at Hanku.ai
+<div align="center">
+  <img src="assets/terminal/developer-terminal.svg" alt="Interactive Developer Terminal" width="100%"/>
+</div>
 
-$ current_focus
-AI/ML Systems | Backend Architecture | Full-Stack Engineering
-
-$ tech_stack
-Python, TypeScript, Java, FastAPI, React, Next.js, PyTorch, PostgreSQL, Docker
-
-$ github_status
-repos=51 | stars=1 | commits=912 | synced=2026-12-11
-```
+<p align="center">
+  <a href="https://github.com/Rudrakshsachdev"><code>github --profile</code> &rarr; Open GitHub Profile</a> &nbsp;&middot;&nbsp;
+  <a href="https://rudrakshsachdeva.vercel.app/"><code>portfolio --open</code> &rarr; Open Portfolio</a> &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/rudraksh-sachdeva-a35179326/"><code>linkedin --connect</code> &rarr; Open LinkedIn</a>
+</p>
 
 ---
 
 ## Connect With Me
 
-<p align="left">
-  <a href="https://github.com/Rudrakshsachdev"><img src="https://img.shields.io/badge/GitHub-0D1117?style=for-the-badge&logo=github&logoColor=38BDF8" alt="GitHub"/></a>
-  <a href="https://www.linkedin.com/in/rudraksh-sachdeva-a35179326/"><img src="https://img.shields.io/badge/LinkedIn-0D1117?style=for-the-badge&logo=linkedin&logoColor=2DD4BF" alt="LinkedIn"/></a>
-  <a href="https://rudrakshsachdeva.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-0D1117?style=for-the-badge&logo=vercel&logoColor=38BDF8" alt="Portfolio"/></a>
-</p>
+### LET'S BUILD SOMETHING MEANINGFUL
+
+<sub>Interested in engineering challenges, intelligent systems, and building useful software. Always open to meaningful technical conversations and collaboration.</sub>
+
+<br/><br/>
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <a href="https://github.com/Rudrakshsachdev"><img src="assets/contact/github.svg" alt="GitHub" width="100%"/></a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://www.linkedin.com/in/rudraksh-sachdeva-a35179326/"><img src="assets/contact/linkedin.svg" alt="LinkedIn" width="100%"/></a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://rudrakshsachdeva.vercel.app/"><img src="assets/contact/portfolio.svg" alt="Portfolio" width="100%"/></a>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+<div align="center">
+  <img src="assets/footer/profile-footer.svg" alt="Profile Footer" width="100%"/>
+</div>

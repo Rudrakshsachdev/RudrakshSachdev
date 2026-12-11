@@ -242,29 +242,45 @@ def build_readme(data: dict) -> str:
 
 ## Developer Terminal
 
-```bash
-$ whoami
-{dev['name']} — {dev['role']}
+<div align="center">
+  <img src="assets/terminal/developer-terminal.svg" alt="Interactive Developer Terminal" width="100%"/>
+</div>
 
-$ current_focus
-AI/ML Systems | Backend Architecture | Full-Stack Engineering
-
-$ tech_stack
-Python, TypeScript, Java, FastAPI, React, Next.js, PyTorch, PostgreSQL, Docker
-
-$ github_status
-repos={public_repos} | stars={total_stars} | commits={commits_str} | synced={updated_date}
-```
+<p align="center">
+  <a href="{dev['github']}"><code>github --profile</code> &rarr; Open GitHub Profile</a> &nbsp;&middot;&nbsp;
+  <a href="{dev['portfolio']}"><code>portfolio --open</code> &rarr; Open Portfolio</a> &nbsp;&middot;&nbsp;
+  <a href="{dev['linkedin']}"><code>linkedin --connect</code> &rarr; Open LinkedIn</a>
+</p>
 
 ---
 
 ## Connect With Me
 
-<p align="left">
-  <a href="{dev['github']}"><img src="https://img.shields.io/badge/GitHub-0D1117?style=for-the-badge&logo=github&logoColor=38BDF8" alt="GitHub"/></a>
-  <a href="{dev['linkedin']}"><img src="https://img.shields.io/badge/LinkedIn-0D1117?style=for-the-badge&logo=linkedin&logoColor=2DD4BF" alt="LinkedIn"/></a>
-  <a href="{dev['portfolio']}"><img src="https://img.shields.io/badge/Portfolio-0D1117?style=for-the-badge&logo=vercel&logoColor=38BDF8" alt="Portfolio"/></a>
-</p>
+### LET'S BUILD SOMETHING MEANINGFUL
+
+<sub>Interested in engineering challenges, intelligent systems, and building useful software. Always open to meaningful technical conversations and collaboration.</sub>
+
+<br/><br/>
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <a href="{dev['github']}"><img src="assets/contact/github.svg" alt="GitHub" width="100%"/></a>
+    </td>
+    <td width="33%" align="center">
+      <a href="{dev['linkedin']}"><img src="assets/contact/linkedin.svg" alt="LinkedIn" width="100%"/></a>
+    </td>
+    <td width="33%" align="center">
+      <a href="{dev['portfolio']}"><img src="assets/contact/portfolio.svg" alt="Portfolio" width="100%"/></a>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+<div align="center">
+  <img src="assets/footer/profile-footer.svg" alt="Profile Footer" width="100%"/>
+</div>
 """
 
 
