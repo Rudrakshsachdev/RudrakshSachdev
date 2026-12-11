@@ -48,7 +48,7 @@
   <rect x="985.7" y="207.9" width="44.0" height="7.1" rx="4" fill="url(#bar-grad)"/>
   <text x="1007.7" y="201.9" text-anchor="middle" class="mono val">57</text>
   <text x="1007.7" y="235" text-anchor="middle" class="mono meta">26-11</text>
-  <rect x="1076.6" y="206.1" width="44.0" height="8.9" rx="4" fill="url(#bar-grad)"/>
-  <text x="1098.6" y="200.1" text-anchor="middle" class="mono val">71</text>
+  <rect x="1076.6" y="205.1" width="44.0" height="9.9" rx="4" fill="url(#bar-grad)"/>
+  <text x="1098.6" y="199.1" text-anchor="middle" class="mono val">79</text>
   <text x="1098.6" y="235" text-anchor="middle" class="mono meta">26-12</text>
 </svg>
