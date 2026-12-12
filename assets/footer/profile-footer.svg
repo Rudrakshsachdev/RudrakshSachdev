@@ -38,5 +38,5 @@
 
   <!-- Layer C: Technical Footer Metadata -->
   <line x1="40" y1="224" x2="1140" y2="224" stroke="#30363D" stroke-width="1"/>
-  <text x="590" y="244" text-anchor="middle" class="mono meta">ENGINEERED WITH PYTHON   |   AUTOMATED WITH GITHUB ACTIONS   |   LAST UPDATED: 2026-12-11</text>
+  <text x="590" y="244" text-anchor="middle" class="mono meta">ENGINEERED WITH PYTHON   |   AUTOMATED WITH GITHUB ACTIONS   |   LAST UPDATED: 2026-12-12</text>
 </svg>
