@@ -131,7 +131,7 @@
   </picture>
 </div>
 
-<sub>Metrics and SVG visualizations are refreshed every 6 hours via GitHub Actions (not instant real-time). Last snapshot: 2026-12-15.</sub>
+<sub>Metrics and SVG visualizations are refreshed every 6 hours via GitHub Actions (not instant real-time). Last snapshot: 2026-12-16.</sub>
 
 ---
 
