@@ -500,6 +500,9 @@ RANK = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_Q
 
 
 def fetch():
+    if not os.environ.get("GITHUB_TOKEN"):
+        today = date.today()
+        return [(today - timedelta(days=i), 0, 0) for i in range(364, -1, -1)]
     data = query(QUERY, login=LOGIN)
     weeks = data["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
     days = [
