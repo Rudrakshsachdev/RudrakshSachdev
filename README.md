@@ -12,3 +12,5 @@
 <p align="center"><a href="https://www.linkedin.com/in/rudraksh-sachdeva-a35179326/"><b>Building AI/ML or full-stack systems? Let's connect →</b></a></p>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/heatmap.svg"><img src="assets/heatmap.svg" width="100%" align="top" alt="My GitHub contributions per day over the last 6 months"></picture></p>
+
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/footer.svg"><img src="assets/footer.svg" width="100%" align="top" alt="Thanks for exploring my work. Rudraksh Sachdeva — Full-Stack Engineering, AI/ML, System Design."></picture></p>

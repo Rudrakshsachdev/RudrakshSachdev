@@ -542,6 +542,19 @@ def draw(days):
     for i, args in enumerate(PROJECTS):
         project(*args, shift=(260, 40, 200, 120)[i], side=i % 2, bottom=GAP if i < 2 else 0)
     heatmap(days)
+    footer()
+
+
+def footer():
+    c = Card(1000, 160, "Footer")
+    c.sky(180, 140)
+    c.glass(0, 0, c.w, c.h, 18)
+    mid = c.w / 2
+    c.text(mid, 48, "Thanks for exploring my work.", HAND, 30, anchor="middle")
+    c.text(mid, 88, "RUDRAKSH SACHDEVA", HEAD, 24, anchor="middle", track=1.5)
+    c.label(mid - width("FULL-STACK ENGINEERING · AI/ML · SYSTEM DESIGN", MONOB, 11.5, 1.1) / 2, 116,
+            "Full-Stack Engineering · AI/ML · System Design", 11.5)
+    c.save("footer.svg")
 
 
 def main():
