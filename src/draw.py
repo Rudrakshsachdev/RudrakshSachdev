@@ -571,7 +571,7 @@ def weekly(days):
         c.text(x + bar_w / 2, y - 8, str(val), MONOB, 12, anchor="middle")
         c.text(x + bar_w / 2, base_y + 24, name, BODYM, 13, anchor="middle")
 
-    c.save("weekly.svg")
+    c.save("weekly-activity.svg")
 
 
 def footer():
