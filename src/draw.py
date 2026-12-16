@@ -542,7 +542,36 @@ def draw(days):
     for i, args in enumerate(PROJECTS):
         project(*args, shift=(260, 40, 200, 120)[i], side=i % 2, bottom=GAP if i < 2 else 0)
     heatmap(days)
+    weekly(days)
     footer()
+
+
+def weekly(days):
+    c = Card(1000, 250, "Weekly Activity")
+    c.sky(100, 200)
+    c.text(42, 60, "Weekly activity", HEAD, 32, track=-0.5)
+    c.label(42, 84, "CONTRIBUTIONS BY DAY OF WEEK", 11.5)
+
+    names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    totals = [0] * 7
+    for d, cnt, _ in days:
+        totals[d.weekday()] += cnt
+    peak = max(totals) or 1
+
+    bar_w, gap = 92, 34
+    start_x = 42
+    base_y, max_h = 200, 88
+
+    for i, (name, val) in enumerate(zip(names, totals)):
+        x = start_x + i * (bar_w + gap)
+        h = max(8, round((val / peak) * max_h))
+        y = base_y - h
+        fill = T.solid if val == peak and val > 0 else T.levels[2]
+        c.rect(x, y, bar_w, h, fill, 8)
+        c.text(x + bar_w / 2, y - 8, str(val), MONOB, 12, anchor="middle")
+        c.text(x + bar_w / 2, base_y + 24, name, BODYM, 13, anchor="middle")
+
+    c.save("weekly.svg")
 
 
 def footer():
