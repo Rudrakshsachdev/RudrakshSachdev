@@ -543,7 +543,54 @@ def draw(days):
         project(*args, shift=(260, 40, 200, 120)[i], side=i % 2, bottom=GAP if i < 2 else 0)
     heatmap(days)
     weekly(days)
+    monthly_trend(days)
     footer()
+
+
+def monthly_trend(days):
+    c = Card(1000, 260, "Monthly Trend")
+    c.sky(220, 80)
+    c.text(42, 60, "Monthly momentum", HEAD, 32, track=-0.5)
+    c.label(42, 84, "LAST 6 MONTHS CONTRIBUTION TREND", 11.5)
+
+    buckets = {}
+    for d, cnt, _ in days:
+        key = d.strftime("%Y-%m")
+        buckets[key] = buckets.get(key, 0) + cnt
+    items = sorted(buckets.items())[-6:] or [("2026-07", 0)] * 6
+    peak = max(v for _, v in items) or 1
+
+    left, right = 72, 928
+    top, bottom = 112, 206
+    step_x = (right - left) / max(len(items) - 1, 1)
+
+    pts = []
+    for i, (m, val) in enumerate(items):
+        x = left + i * step_x
+        y = bottom - (val / peak) * (bottom - top)
+        pts.append((x, y, m, val))
+
+    poly = " ".join(f"{x:.1f},{y:.1f}" for x, y, _, _ in pts)
+    area = f"{left:.1f},{bottom} " + poly + f" {right:.1f},{bottom}"
+
+    c.add(f'<polygon points="{area}" fill="{T.levels[2]}" opacity="0.22"/>')
+    c.add(
+        f'<polyline points="{poly}" fill="none" stroke="{T.primary}" stroke-width="3" '
+        f'stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1200" stroke-dashoffset="1200">'
+        f'<animate attributeName="stroke-dashoffset" from="1200" to="0" dur="1.6s" fill="freeze"/></polyline>'
+    )
+
+    for i, (x, y, m, val) in enumerate(pts):
+        label = datetime.strptime(m, "%Y-%m").strftime("%b")
+        c.add(
+            f'<g><title>{label}: {val} contributions</title>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{T.solid}" stroke="{T.ink}" stroke-width="2">'
+            f'<animate attributeName="r" values="5;7;5" dur="3s" begin="{i * 0.25:.2f}s" repeatCount="indefinite"/></circle></g>'
+        )
+        c.text(x, y - 14, str(val), MONOB, 11.5, anchor="middle")
+        c.text(x, bottom + 24, label, BODYM, 13, anchor="middle")
+
+    c.save("monthly-trend.svg")
 
 
 def weekly(days):

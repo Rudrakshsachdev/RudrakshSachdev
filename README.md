@@ -15,4 +15,6 @@
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/weekly-activity.svg"><img src="assets/weekly-activity.svg" width="100%" align="top" alt="Weekly GitHub contribution activity by day of week"></picture></p>
 
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/monthly-trend.svg"><img src="assets/monthly-trend.svg" width="100%" align="top" alt="Monthly GitHub contribution momentum over the last 6 months"></picture></p>
+
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/footer.svg"><img src="assets/footer.svg" width="100%" align="top" alt="Thanks for exploring my work. Rudraksh Sachdeva — Full-Stack Engineering, AI/ML, System Design."></picture></p>
