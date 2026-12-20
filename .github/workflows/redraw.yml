@@ -3,6 +3,12 @@ name: Redraw
 on:
   schedule:
     - cron: "0 */12 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - ".github/workflows/redraw.yml"
   workflow_dispatch:
 
 permissions:
