@@ -268,23 +268,30 @@ def flower(card, x, y, size):
 
 
 def hero():
-    c = Card(1000, 600, "Hi, I'm Rudraksh")
+    c = Card(1000, 680, "Hi, I'm Rudraksh")
     # The meadow, scaled to the card's height and centred.
     aw = 1496 * c.h / 696
     c.rect(0, 0, c.w, c.h, T.mat)
     c.add(image(f"hero-{T.name}.webp", (c.w - aw) / 2, 0, aw, c.h))
     mid = c.w / 2
 
+    # Hand-drawn portrait illustration, framed in glass & ink.
+    px, py, pr = mid, 114, 80
+    c.add(f'<circle cx="{px:g}" cy="{py:g}" r="{pr + 9:g}" fill="{T.glass}" fill-opacity="{T.glass_opacity}" stroke="#fff" stroke-opacity="{T.rim_opacity}" stroke-width="1.5"/>')
+    c.add(f'<clipPath id="portrait-clip"><circle cx="{px:g}" cy="{py:g}" r="{pr:g}"/></clipPath>')
+    c.add(image(f"portrait-{T.name}.webp", px - pr, py - pr, pr * 2, pr * 2, f'clip-path="url(#portrait-clip)"'))
+    c.add(f'<circle cx="{px:g}" cy="{py:g}" r="{pr:g}" fill="none" stroke="{T.ink}" stroke-width="2.6"/>')
+
     # "Hi, I'm", by hand, with its pencil underline.
-    c.text(mid, 62, "hi, I'm", HAND, 34, anchor="middle")
-    c.add(f'<path transform="translate({mid - 40:g} 68)" d="M2 4Q40 0 78 3M10 8Q42 4 70 8" fill="none" stroke="{T.ink}" stroke-width="1.6" stroke-linecap="round"/>')
+    c.text(mid, 234, "hi, I'm", HAND, 30, anchor="middle")
+    c.add(f'<path transform="translate({mid - 36:g} 240)" d="M2 4Q36 0 70 3M9 8Q38 4 63 8" fill="none" stroke="{T.ink}" stroke-width="1.6" stroke-linecap="round"/>')
 
     # The name, boxed by hand.
-    size = 72
+    size = 64
     name = width("RUDRAKSH", PIXEL, size)
-    bw, bh = name + 64, 108
-    bx, by = mid - bw / 2, 84
-    d = BOX.format(*(round(v, 2) for px, py in BOX_POINTS for v in (bx + px * bw / 100, by + py * bh / 100)))
+    bw, bh = name + 56, 88
+    bx, by = mid - bw / 2, 254
+    d = BOX.format(*(round(v, 2) for px_, py_ in BOX_POINTS for v in (bx + px_ * bw / 100, by + py_ * bh / 100)))
     c.add(f'<path d="{d}" fill="none" stroke="{T.ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')
     stroke = 3 * PIXEL.upem / size
     c.text(mid, by + bh / 2 + size * PIXEL.cap / 2000, "RUDRAKSH", PIXEL, size, anchor="middle",
@@ -293,28 +300,28 @@ def hero():
     # Under it, the small print.
     s = "Full-Stack & AI/ML engineer"
     w = width(s.upper(), MONOB, 13, 1.3) + 16
-    c.add(f'<circle cx="{mid - w / 2 + 5:g}" cy="219.5" r="5" fill="{T.ink}"/>')
-    c.label(mid - w / 2 + 16, 224, s)
+    c.add(f'<circle cx="{mid - w / 2 + 5:g}" cy="367.5" r="5" fill="{T.ink}"/>')
+    c.label(mid - w / 2 + 16, 372, s)
 
     # The promise, as large as the site sets it.
-    x = c.text(mid - 22, 280, "I build systems that", HEAD, 44, anchor="middle", track=-1)
-    ring(c, x + 10, 246, 36)
-    x = c.text(mid - 22, 330, "scale & stay resilient.", HEAD, 44, anchor="middle", track=-1)
-    flower(c, x + 10, 296, 38)
+    x = c.text(mid - 22, 422, "I build systems that", HEAD, 42, anchor="middle", track=-1)
+    ring(c, x + 10, 390, 34)
+    x = c.text(mid - 22, 468, "scale & stay resilient.", HEAD, 42, anchor="middle", track=-1)
+    flower(c, x + 10, 436, 36)
 
     # Glass pills, like the bar along the bottom of the site.
     pills = ("Full-Stack @ Hanku.ai", "building PromptFence", "Gurugram, India")
     widths = [width(p, BODYM, 14.5) + (46 if i == 0 else 30) for i, p in enumerate(pills)]
     x = mid - (sum(widths) + 8 * (len(pills) - 1)) / 2
     for i, (p, w) in enumerate(zip(pills, widths)):
-        c.glass(x, 354, w, 36, 18)
+        c.glass(x, 496, w, 36, 18)
         if i == 0:
-            c.add(f'<circle cx="{x + 20:g}" cy="372" r="4.5" fill="{T.green}"/>')
-        c.text(x + (32 if i == 0 else 15), 377, p, BODYM, 14.5)
+            c.add(f'<circle cx="{x + 20:g}" cy="514" r="4.5" fill="{T.green}"/>')
+        c.text(x + (32 if i == 0 else 15), 519, p, BODYM, 14.5)
         x += w + 8
 
     w = width("rudrakshsachdeva.vercel.app".upper(), MONOB, 13, 1.3) + 38 + 24
-    action(c, mid - w / 2, 408, "rudrakshsachdeva.vercel.app")
+    action(c, mid - w / 2, 550, "rudrakshsachdeva.vercel.app")
     c.save("hero.svg")
 
 
