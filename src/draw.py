@@ -500,24 +500,44 @@ def day(d):
 
 
 QUERY = """query($login: String!) {
-  user(login: $login) { contributionsCollection { contributionCalendar {
-    weeks { contributionDays { date contributionCount contributionLevel } } } } }
+  user(login: $login) {
+    contributionsCollection { contributionCalendar {
+      weeks { contributionDays { date contributionCount contributionLevel } } } }
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+      nodes {
+        name
+        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+          edges { size node { name } }
+        }
+      }
+    }
+  }
 }"""
 RANK = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
+EXCLUDED_LANG_REPOS = {"rudrakshsachdev"}
 
 
 def fetch():
     if not os.environ.get("GITHUB_TOKEN"):
         today = date.today()
-        return [(today - timedelta(days=i), 0, 0) for i in range(364, -1, -1)]
+        return [(today - timedelta(days=i), 0, 0) for i in range(364, -1, -1)], []
     data = query(QUERY, login=LOGIN)
-    weeks = data["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    user = data["user"]
+    weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
     days = [
         (date.fromisoformat(d["date"]), d["contributionCount"], RANK.index(d["contributionLevel"]))
         for w in weeks
         for d in w["contributionDays"]
     ]
-    return days
+    lang_totals = Counter()
+    for repo in (user.get("repositories") or {}).get("nodes") or []:
+        if not repo or (repo.get("name") or "").lower() in EXCLUDED_LANG_REPOS:
+            continue
+        for edge in (repo.get("languages") or {}).get("edges") or []:
+            lang_name = edge["node"]["name"]
+            lang_totals[lang_name] += int(edge["size"])
+    languages = lang_totals.most_common()
+    return days, languages
 
 
 def query(text, **variables):
@@ -534,7 +554,7 @@ def query(text, **variables):
     return result["data"]
 
 
-def draw(days):
+def draw(days, languages):
     hero()
     button("link-site.svg", 350, "rudrakshsachdeva.vercel.app", primary=True)
     button("link-linkedin.svg", 220, "LinkedIn")
@@ -550,7 +570,9 @@ def draw(days):
     internships()
     milestones()
     for i, args in enumerate(PROJECTS):
-        project(*args, shift=(260, 40, 200, 120)[i], side=i % 2, bottom=GAP if i < 2 else 0)
+        project(*args, shift=(260, 40, 200, 120)[i], side=i % 2, bottom=GAP)
+    languages_mix(languages)
+    streak_rhythm(days)
     heatmap(days)
     weekly(days)
     monthly_trend(days)
@@ -845,11 +867,109 @@ def footer():
     c.save("footer.svg")
 
 
+def languages_mix(languages):
+    c = Card(492, 232, "Language Mix")
+    c.sky(40, 180)
+    c.text(42, 56, "Language mix", HEAD, 28, track=-0.4)
+    c.label(42, 78, "NON-FORK PUBLIC REPOS", 10.5)
+
+    swatches = [T.solid, T.levels[4], T.levels[3], T.levels[2], T.levels[1], T.primary]
+    total = sum(sz for _, sz in languages)
+
+    bx, by, bw, bh = 42, 98, 408, 22
+    c.add(f'<clipPath id="lang-bar-clip"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="11"/></clipPath>')
+    c.rect(bx, by, bw, bh, T.empty, 11, f'fill-opacity="{T.empty_opacity}"')
+
+    if total > 0:
+        top = list(languages[:5])
+        rest = sum(sz for _, sz in languages[5:])
+        if rest > 0:
+            top.append(("Other", rest))
+
+        seg_group = []
+        cursor = bx
+        for i, (name, sz) in enumerate(top):
+            seg_w = (sz / total) * bw
+            col = swatches[i % len(swatches)]
+            pct = (sz / total) * 100
+            safe_name = name.replace("&", "&amp;")
+            seg_group.append(
+                f'<g><title>{safe_name}: {pct:.1f}%</title>'
+                f'<rect x="{cursor:.2f}" y="{by}" width="{seg_w + 0.5:.2f}" height="{bh}" fill="{col}">'
+                f'<animate attributeName="width" from="0" to="{seg_w + 0.5:.2f}" dur="1.1s" fill="freeze"/></rect></g>'
+            )
+            cursor += seg_w
+        c.add(f'<g clip-path="url(#lang-bar-clip)">{"".join(seg_group)}</g>')
+
+        # 2-column legend (up to 6 entries)
+        for i, (name, sz) in enumerate(top):
+            col_i = i % 2
+            row_i = i // 2
+            lx = 42 + col_i * 212
+            ly = 148 + row_i * 28
+            pct = (sz / total) * 100
+            col = swatches[i % len(swatches)]
+            c.rect(lx, ly - 10, 11, 11, col, 3)
+            c.text(lx + 19, ly, name, BODYM, 13)
+            c.text(lx + 194, ly, f"{pct:.1f}%", MONOB, 11.5, anchor="end")
+    else:
+        c.text(42, 162, "Populates live via GitHub Actions Redraw.", BODY, 14)
+
+    c.save_half("languages-mix.svg", side=0)
+
+
+def streak_rhythm(days):
+    c = Card(492, 232, "Streak and Rhythm")
+    c.sky(504, 180)
+    c.text(42, 56, "Streak", HEAD, 28, track=-0.4)
+    c.label(42, 78, "CONTRIBUTION RHYTHM · 365D", 10.5)
+
+    # Compute current streak, longest streak, and active days from live calendar.
+    longest = 0
+    running = 0
+    active = 0
+    for _, cnt, _ in days:
+        if cnt > 0:
+            active += 1
+            running += 1
+            if running > longest:
+                longest = running
+        else:
+            running = 0
+
+    current = 0
+    idx = len(days) - 1
+    if idx >= 0 and days[idx][1] == 0:
+        idx -= 1
+    while idx >= 0 and days[idx][1] > 0:
+        current += 1
+        idx -= 1
+
+    pct_active = (active / len(days) * 100) if days else 0.0
+
+    # Left featured tile: Current streak
+    c.solid(42, 100, 198, 104, 14)
+    c.label(58, 124, "Current", 10.5, T.on_solid)
+    c.text(58, 168, f"{current}", HEAD, 42, T.on_solid, track=-1)
+    c.text(58, 190, "consecutive days", BODY, 12, T.on_solid)
+
+    # Right stacked glass tiles: Longest & Active days
+    c.glass(254, 100, 196, 46, 12)
+    c.label(270, 119, "Longest", 9.5)
+    c.text(434, 130, f"{longest}d", HEAD, 22, anchor="end", track=-0.5)
+
+    c.glass(254, 158, 196, 46, 12)
+    c.label(270, 177, "Active days", 9.5)
+    c.text(434, 188, f"{active} ({pct_active:.0f}%)", BODYM, 15.5, anchor="end")
+
+    c.save_half("streak-rhythm.svg", side=1)
+
+
 def main():
     global T
-    days = fetch()
+    days, languages = fetch()
     for T in (LIGHT, DARK):
-        draw(days)
+        draw(days, languages)
 
 
 if __name__ == "__main__":
