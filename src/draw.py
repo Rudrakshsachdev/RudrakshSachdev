@@ -569,6 +569,7 @@ def draw(days, languages):
          [(2, T.levels[2]), (2, T.levels[1])], "Road Guardian (1st) · TriNetra-AI (2nd)", 200, side=1)
     internships()
     milestones()
+    leadership()
     for i, args in enumerate(PROJECTS):
         project(*args, shift=(260, 40, 200, 120)[i], side=i % 2, bottom=GAP)
     languages_mix(languages)
@@ -825,6 +826,60 @@ def milestones():
         )
 
     c.save("milestones.svg")
+
+
+def leadership():
+    c = Card(1000, 224, "Leadership and Impact")
+    c.sky(160, 60)
+    c.text(42, 46, "Leadership & impact", HEAD, 28, track=-0.4)
+    c.label(42, 66, "COMMUNITY · HACKATHONS · COLLABORATION", 10)
+
+    cards = (
+        (
+            "PRESIDENT",
+            "Aignite",
+            "Centre of Excellence in AI",
+            "Leading large-scale college events, hackathons, and technical initiatives.",
+            True,
+        ),
+        (
+            "TEAM LEAD · PARANOX 2.0",
+            "Top 40",
+            "1,500+ projects · 20,000+ builders",
+            "Guided team to national finals through planning and technical execution.",
+            False,
+        ),
+        (
+            "ACTIVE MEMBER",
+            "SICT",
+            "Student Industry Connect Team",
+            "Bridging academia and industry through collaboration and outreach.",
+            False,
+        ),
+    )
+
+    cw, ch, gap = 296, 122, 14
+    sx, sy = 42, 82
+    for i, (badge, title, sub, desc, is_solid) in enumerate(cards):
+        x = sx + i * (cw + gap)
+        if is_solid:
+            c.solid(x, sy, cw, ch, 14)
+            fg = T.on_solid
+            c.add(
+                f'<circle cx="{x + cw - 18}" cy="{sy + 20}" r="4" fill="{T.green}">'
+                f'<animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/></circle>'
+            )
+        else:
+            c.glass(x, sy, cw, ch, 14)
+            fg = T.ink
+
+        c.label(x + 18, sy + 24, badge, 9.2, fg)
+        c.text(x + 18, sy + 52, title, HEAD, 24, fg, track=-0.4)
+        c.text(x + 18, sy + 72, sub, BODYM, 11.8, fg)
+        for j, line in enumerate(wrap(desc, BODY, 11.2, cw - 36)[:2]):
+            c.text(x + 18, sy + 92 + j * 15, line, BODY, 11.2, fg)
+
+    c.save("leadership.svg")
 
 
 def weekly(days):
