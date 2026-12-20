@@ -548,6 +548,7 @@ def draw(days):
     half("open-source.svg", "Hackathons", "4x", "national wins", "see",
          [(2, T.levels[2]), (2, T.levels[1])], "Road Guardian (1st) · TriNetra-AI (2nd)", 200, side=1)
     internships()
+    milestones()
     for i, args in enumerate(PROJECTS):
         project(*args, shift=(260, 40, 200, 120)[i], side=i % 2, bottom=GAP if i < 2 else 0)
     heatmap(days)
@@ -734,6 +735,74 @@ def qhealthsecure_pipeline():
             )
 
     c.save("qhealthsecure-pipeline.svg", bottom=0)
+
+
+def milestones():
+    c = Card(1000, 290, "Milestones Timeline")
+    c.sky(80, 120)
+    c.text(42, 54, "Milestones", HEAD, 30, track=-0.5)
+    c.label(42, 76, "2025 — 2026 · HACKATHONS, RESEARCH & ENGINEERING", 10.5)
+
+    items = (
+        ("Mar 2025", "1st Place", "Thapar · Road Guardian", False),
+        ("Oct 2025", "2nd Place", "SUSTAINATHON · TriNetra-AI", False),
+        ("2025", "Top 40 / 1,500+", "Paranox 2.0 Team Lead", False),
+        ("May 2026", "HSHEC Deploy", "Govt. of Haryana Portals", False),
+        ("2026", "BIRAC E-YUVA", "Q-HealthSecure Innovator", True),
+        ("Sept 2026", "Hanku.ai", "Full-Stack & Service Eng.", True),
+    )
+
+    line_y = 176
+    x1, x2 = 104, 896
+    step = (x2 - x1) / (len(items) - 1)
+    span = x2 - x1
+
+    # Animated horizontal timeline path drawing left-to-right.
+    c.add(
+        f'<line x1="{x1}" y1="{line_y}" x2="{x2}" y2="{line_y}" '
+        f'stroke="{T.ink}" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>'
+    )
+    c.add(
+        f'<line x1="{x1}" y1="{line_y}" x2="{x2}" y2="{line_y}" '
+        f'stroke="{T.primary}" stroke-width="2.8" stroke-linecap="round" '
+        f'stroke-dasharray="{span:.0f}" stroke-dashoffset="{span:.0f}">'
+        f'<animate attributeName="stroke-dashoffset" from="{span:.0f}" to="0" dur="1.8s" fill="freeze"/></line>'
+    )
+
+    card_w, card_h = 152, 66
+    for i, (when, title, sub, highlight) in enumerate(items):
+        cx = x1 + i * step
+        above = (i % 2 == 0)
+        cy = (line_y - 22 - card_h) if above else (line_y + 22)
+        rx = max(18, min(1000 - 18 - card_w, cx - card_w / 2))
+
+        # Stem connector
+        stem_y1 = cy + card_h if above else line_y
+        stem_y2 = line_y if above else cy
+        c.add(f'<line x1="{cx:.1f}" y1="{stem_y1}" x2="{cx:.1f}" y2="{stem_y2}" stroke="{T.ink}" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 3"/>')
+
+        # Card
+        if highlight:
+            c.solid(rx, cy, card_w, card_h, 12)
+            fg = T.on_solid
+        else:
+            c.glass(rx, cy, card_w, card_h, 12)
+            fg = T.ink
+
+        c.label(rx + 12, cy + 19, when, 9.2, fg)
+        c.text(rx + 12, cy + 38, title, BODYM, 12.2, fg)
+        c.text(rx + 12, cy + 54, sub, BODY, 9.8, fg)
+
+        # Node dot with tooltip and subtle pulse
+        dot_fill = T.green if i == len(items) - 1 else (T.primary if highlight else T.solid)
+        tip = f"{when}: {title} — {sub}".replace("&", "&amp;")
+        c.add(
+            f'<g><title>{tip}</title>'
+            f'<circle cx="{cx:.1f}" cy="{line_y}" r="7" fill="{dot_fill}" stroke="{T.ink}" stroke-width="2">'
+            f'<animate attributeName="r" values="6;8;6" dur="3s" begin="{i * 0.3:.2f}s" repeatCount="indefinite"/></circle></g>'
+        )
+
+    c.save("milestones.svg")
 
 
 def weekly(days):
