@@ -503,9 +503,18 @@ QUERY = """query($login: String!) {
   user(login: $login) {
     contributionsCollection { contributionCalendar {
       weeks { contributionDays { date contributionCount contributionLevel } } } }
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
       nodes {
         name
+        pushedAt
+        defaultBranchRef {
+          target {
+            ... on Commit {
+              messageHeadline
+              committedDate
+            }
+          }
+        }
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name } }
         }
@@ -520,7 +529,7 @@ EXCLUDED_LANG_REPOS = {"rudrakshsachdev"}
 def fetch():
     if not os.environ.get("GITHUB_TOKEN"):
         today = date.today()
-        return [(today - timedelta(days=i), 0, 0) for i in range(364, -1, -1)], []
+        return [(today - timedelta(days=i), 0, 0) for i in range(364, -1, -1)], [], None
     data = query(QUERY, login=LOGIN)
     user = data["user"]
     weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
@@ -530,14 +539,23 @@ def fetch():
         for d in w["contributionDays"]
     ]
     lang_totals = Counter()
+    latest_commit = None
     for repo in (user.get("repositories") or {}).get("nodes") or []:
         if not repo or (repo.get("name") or "").lower() in EXCLUDED_LANG_REPOS:
             continue
+        if latest_commit is None:
+            target = ((repo.get("defaultBranchRef") or {}).get("target") or {})
+            if target.get("messageHeadline"):
+                latest_commit = {
+                    "repo": repo["name"],
+                    "message": target["messageHeadline"],
+                    "date": (target.get("committedDate") or "")[:10],
+                }
         for edge in (repo.get("languages") or {}).get("edges") or []:
             lang_name = edge["node"]["name"]
             lang_totals[lang_name] += int(edge["size"])
     languages = lang_totals.most_common()
-    return days, languages
+    return days, languages, latest_commit
 
 
 def query(text, **variables):
@@ -554,7 +572,7 @@ def query(text, **variables):
     return result["data"]
 
 
-def draw(days, languages):
+def draw(days, languages, latest_commit):
     hero()
     button("link-site.svg", 350, "rudrakshsachdeva.vercel.app", primary=True)
     button("link-linkedin.svg", 220, "LinkedIn")
@@ -574,6 +592,8 @@ def draw(days, languages):
         project(*args, shift=(260, 40, 200, 120)[i], side=i % 2, bottom=GAP)
     languages_mix(languages)
     streak_rhythm(days)
+    now_activity(latest_commit)
+    coding_radar()
     heatmap(days)
     weekly(days)
     monthly_trend(days)
@@ -1020,11 +1040,119 @@ def streak_rhythm(days):
     c.save_half("streak-rhythm.svg", side=1)
 
 
+def now_activity(latest_commit):
+    c = Card(492, 268, "Now and Latest Commit")
+    c.sky(120, 40)
+
+    # Top badge + animated equalizer indicator
+    bw = width("NOW · BUILDING", MONOB, 10, 1.0) + 38
+    c.glass(42, 30, bw, 26, 13)
+    c.add(
+        f'<circle cx="56" cy="43" r="4" fill="{T.green}">'
+        f'<animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/></circle>'
+    )
+    c.label(67, 46.5, "Now · Building", 10)
+
+    # Minimal animated equalizer bars on the right
+    for i, (bh, dur) in enumerate(((14, 1.1), (20, 0.8), (11, 1.3), (17, 0.95))):
+        ex = 426 + i * 7
+        c.add(
+            f'<rect x="{ex}" y="{50 - bh}" width="4" height="{bh}" rx="2" fill="{T.primary}">'
+            f'<animate attributeName="height" values="{bh};{max(5, bh - 9)};{bh}" dur="{dur}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="y" values="{50 - bh};{50 - max(5, bh - 9)};{50 - bh}" dur="{dur}s" repeatCount="indefinite"/></rect>'
+        )
+
+    c.text(42, 92, "Hanku.ai & Labs", HEAD, 28, track=-0.4)
+    c.text(42, 118, "PromptFence · Q-HealthSecure · LMS systems", BODY, 13.5)
+
+    # Bottom glass card: Live Latest Commit
+    c.glass(42, 144, 408, 92, 14)
+    c.label(58, 168, "Latest Public Commit", 9.8)
+
+    if latest_commit:
+        repo = latest_commit["repo"]
+        msg = latest_commit["message"]
+        if len(msg) > 46:
+            msg = msg[:43] + "..."
+        dt = latest_commit["date"]
+        c.text(58, 194, repo, BODYM, 14.5)
+        c.text(432, 194, dt, MONOB, 10.5, anchor="end")
+        c.text(58, 217, msg, BODY, 12.2)
+    else:
+        c.text(58, 194, "Synced via GitHub Actions", BODYM, 14)
+        c.text(58, 217, "Updates automatically on every Redraw run.", BODY, 12)
+
+    c.save_half("now-activity.svg", side=0)
+
+
+def coding_radar():
+    c = Card(492, 268, "Engineering Radar")
+    c.sky(520, 40)
+    c.text(42, 48, "Focus radar", HEAD, 26, track=-0.4)
+    c.label(42, 68, "CORE ENGINEERING DOMAINS", 9.8)
+
+    # Polar hexagon radar centered on the right-middle
+    cx, cy, max_r = 256, 158, 72
+    axes = (
+        ("AI / ML", 0.92),
+        ("Full-Stack", 0.90),
+        ("Backend", 0.85),
+        ("Security", 0.72),
+        ("Research", 0.88),
+        ("IoT", 0.62),
+    )
+    n = len(axes)
+
+    def pt(idx, frac):
+        ang = -math.pi / 2 + idx * (2 * math.pi / n)
+        return cx + math.cos(ang) * max_r * frac, cy + math.sin(ang) * max_r * frac
+
+    # Concentric grid hexagons
+    for ring_f in (0.33, 0.66, 1.0):
+        pts = " ".join(f"{pt(i, ring_f)[0]:.1f},{pt(i, ring_f)[1]:.1f}" for i in range(n))
+        c.add(f'<polygon points="{pts}" fill="none" stroke="{T.ink}" stroke-opacity="0.2" stroke-width="1.2"/>')
+
+    # Radial spokes
+    for i in range(n):
+        px, py = pt(i, 1.0)
+        c.add(f'<line x1="{cx}" y1="{cy}" x2="{px:.1f}" y2="{py:.1f}" stroke="{T.ink}" stroke-opacity="0.18" stroke-width="1"/>')
+
+    # Rotating radar sweep beam
+    sx, sy = pt(0, 1.0)
+    c.add(
+        f'<g><animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="8s" repeatCount="indefinite"/>'
+        f'<line x1="{cx}" y1="{cy}" x2="{sx:.1f}" y2="{sy:.1f}" stroke="{T.primary}" stroke-width="2" stroke-opacity="0.75"/></g>'
+    )
+
+    # Filled domain polygon
+    poly_pts = " ".join(f"{pt(i, f)[0]:.1f},{pt(i, f)[1]:.1f}" for i, (_, f) in enumerate(axes))
+    c.add(f'<polygon points="{poly_pts}" fill="{T.levels[2]}" fill-opacity="0.34" stroke="{T.primary}" stroke-width="2.2" stroke-linejoin="round"/>')
+
+    # Vertex dots + tooltips + outer labels
+    for i, (name, frac) in enumerate(axes):
+        vx, vy = pt(i, frac)
+        lx, ly = pt(i, 1.24)
+        anchor = "middle"
+        if lx < cx - 12:
+            anchor = "end"
+        elif lx > cx + 12:
+            anchor = "start"
+        tip = f"{name}: core focus area".replace("&", "&amp;")
+        c.add(
+            f'<g><title>{tip}</title>'
+            f'<circle cx="{vx:.1f}" cy="{vy:.1f}" r="4.5" fill="{T.solid}" stroke="{T.ink}" stroke-width="1.6">'
+            f'<animate attributeName="r" values="4;5.8;4" dur="3s" begin="{i * 0.35:.2f}s" repeatCount="indefinite"/></circle></g>'
+        )
+        c.text(lx, ly + 4, name, MONOB, 10.5, anchor=anchor)
+
+    c.save_half("coding-radar.svg", side=1)
+
+
 def main():
     global T
-    days, languages = fetch()
+    days, languages, latest_commit = fetch()
     for T in (LIGHT, DARK):
-        draw(days, languages)
+        draw(days, languages, latest_commit)
 
 
 if __name__ == "__main__":
