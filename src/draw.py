@@ -541,6 +541,8 @@ def draw(days):
     button("link-spool.svg", 270, "PromptFence", "on GitHub")
     button("link-blog.svg", 160, "GitHub", last=True)
     stats(days, datetime.now(timezone(timedelta(hours=5, minutes=30))).date())
+    research_qhealthsecure()
+    qhealthsecure_pipeline()
     half("spool.svg", "FacultyConnect", "64+", "commits", "repo", [(40, T.solid), (24, T.levels[2])],
          "role-based campus portal & scheduler", 120, side=0)
     half("open-source.svg", "Hackathons", "4x", "national wins", "see",
@@ -598,6 +600,140 @@ def monthly_trend(days):
         c.text(x, bottom + 24, label, BODYM, 13, anchor="middle")
 
     c.save("monthly-trend.svg")
+
+
+def research_qhealthsecure():
+    c = Card(1000, 320, "BIRAC E-YUVA — Q-HealthSecure Research Spotlight")
+    c.sky(60, 40)
+
+    # Subtle animated shimmer line along the top rim.
+    c.add(
+        f'<rect x="-240" y="0" width="240" height="3" fill="{T.primary}" opacity="0.85">'
+        f'<animate attributeName="x" from="-240" to="1000" dur="5.5s" repeatCount="indefinite"/></rect>'
+    )
+
+    # Left column: BIRAC E-YUVA badge + Title + Abstract + Tags
+    badge = "BIRAC E-YUVA · SELECTED RESEARCH INNOVATOR"
+    bw = width(badge, MONOB, 10.5, 1.05) + 40
+    c.glass(42, 42, bw, 30, 15)
+    c.add(
+        f'<circle cx="57" cy="57" r="4" fill="{T.green}">'
+        f'<animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/></circle>'
+    )
+    c.label(69, 61, badge, 10.5)
+
+    c.text(42, 128, "Q-HealthSecure", HEAD, 42, track=-0.8)
+
+    abstract = (
+        "A Quantum-AI framework for biomedical data analytics and "
+        "post-quantum secure healthcare systems."
+    )
+    for j, line in enumerate(wrap(abstract, BODY, 17, 488)):
+        c.text(42, 168 + j * 25, line, BODY, 17)
+
+    tags = ("Quantum ML", "Biomedical AI", "Post-Quantum Crypto")
+    tx = 42
+    for tag in tags:
+        tw = width(tag, BODYM, 13) + 28
+        c.glass(tx, 244, tw, 34, 17)
+        c.text(tx + 14, 266, tag, BODYM, 13)
+        tx += tw + 8
+
+    # Right column: Animated 3-qubit Quantum-AI circuit panel
+    px, py, pw, ph = 566, 36, 392, 248
+    c.glass(px, py, pw, ph, 18)
+    c.label(px + 24, py + 30, "Quantum-AI Circuit", 11)
+    c.add(
+        f'<circle cx="{px + pw - 24}" cy="{py + 26}" r="4" fill="{T.primary}">'
+        f'<animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/></circle>'
+    )
+
+    ys = (py + 76, py + 126, py + 176)
+    wx1, wx2 = px + 54, px + pw - 34
+
+    # Qubit wires & traveling signal pulses
+    for idx, qy in enumerate(ys):
+        c.text(px + 22, qy + 4, f"q{idx}", MONOB, 11.5)
+        c.add(f'<line x1="{wx1}" y1="{qy}" x2="{wx2}" y2="{qy}" stroke="{T.ink}" stroke-opacity="0.32" stroke-width="1.6"/>')
+        delay = f"{idx * 0.7:.1f}s"
+        c.add(
+            f'<circle cx="{wx1}" cy="{qy}" r="4" fill="{T.primary}">'
+            f'<animate attributeName="cx" values="{wx1};{wx2}" dur="3.4s" begin="{delay}" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="3.4s" begin="{delay}" repeatCount="indefinite"/></circle>'
+        )
+
+    # Single-qubit gates: H, RY, H
+    gx = wx1 + 26
+    for qy, g_label in zip(ys, ("H", "RY", "H")):
+        c.rect(gx, qy - 16, 36, 32, T.solid if g_label == "RY" else T.glass, 7,
+               "" if g_label == "RY" else f'fill-opacity="0.82" stroke="{T.ink}" stroke-opacity="0.4" stroke-width="1.2"')
+        c.text(gx + 18, qy + 4.5, g_label, MONOB, 11.5, T.on_solid if g_label == "RY" else T.ink, anchor="middle")
+
+    # Entangling CNOT links
+    for cx_pos, q_ctrl, q_tgt in ((wx1 + 92, ys[0], ys[1]), (wx1 + 126, ys[1], ys[2])):
+        c.add(f'<line x1="{cx_pos}" y1="{q_ctrl}" x2="{cx_pos}" y2="{q_tgt}" stroke="{T.ink}" stroke-opacity="0.7" stroke-width="1.8"/>')
+        c.add(f'<circle cx="{cx_pos}" cy="{q_ctrl}" r="4.5" fill="{T.ink}"/>')
+        c.add(f'<circle cx="{cx_pos}" cy="{q_tgt}" r="9" fill="{T.mat}" stroke="{T.ink}" stroke-width="1.8"/>')
+        c.add(f'<line x1="{cx_pos - 6}" y1="{q_tgt}" x2="{cx_pos + 6}" y2="{q_tgt}" stroke="{T.ink}" stroke-width="1.6"/>')
+        c.add(f'<line x1="{cx_pos}" y1="{q_tgt - 6}" x2="{cx_pos}" y2="{q_tgt + 6}" stroke="{T.ink}" stroke-width="1.6"/>')
+
+    # QML variational block
+    qx = wx1 + 158
+    c.solid(qx, ys[0] - 18, 52, 136, 10)
+    c.text(qx + 26, ys[1] + 5, "QML", MONOB, 12.5, T.on_solid, anchor="middle")
+
+    # PQC security block
+    px_blk = qx + 68
+    c.rect(px_blk, ys[0] - 18, 48, 136, T.glass, 10,
+           f'fill-opacity="0.72" stroke="{T.primary}" stroke-width="1.6"')
+    c.text(px_blk + 24, ys[1] + 5, "PQC", MONOB, 12, T.ink, anchor="middle")
+
+    # Output measurement nodes
+    for idx, qy in enumerate(ys):
+        c.add(
+            f'<circle cx="{wx2}" cy="{qy}" r="5.5" fill="{T.green}">'
+            f'<animate attributeName="r" values="4.5;6.5;4.5" dur="2.6s" begin="{idx * 0.35:.2f}s" repeatCount="indefinite"/></circle>'
+        )
+
+    c.label(px + 24, py + ph - 20, "Encode → Entangle → Infer → Encrypt", 9.5)
+    c.save("research-qhealthsecure.svg")
+
+
+def qhealthsecure_pipeline():
+    c = Card(1000, 152, "Q-HealthSecure Architecture Pipeline")
+    c.sky(140, 160)
+    c.label(38, 34, "Q-HealthSecure · End-to-End Framework Pipeline", 11)
+
+    steps = (
+        ("01", "Biomedical Data"),
+        ("02", "Quantum Encoding"),
+        ("03", "Hybrid QML"),
+        ("04", "Post-Quantum Crypto"),
+        ("05", "Secure Clinical UI"),
+    )
+    sw, sh, gap = 166, 62, 24
+    sx, sy = 37, 56
+    for i, (num, label) in enumerate(steps):
+        x = sx + i * (sw + gap)
+        if i in (2, 3):
+            c.solid(x, sy, sw, sh, 12)
+            fg = T.on_solid
+        else:
+            c.glass(x, sy, sw, sh, 12)
+            fg = T.ink
+        c.label(x + 14, sy + 24, num, 10, fg)
+        c.text(x + 14, sy + 46, label, BODYM, 13, fg)
+        if i < len(steps) - 1:
+            ax1 = x + sw + 3
+            ax2 = x + sw + gap - 3
+            ay = sy + sh / 2
+            c.add(f'<line x1="{ax1}" y1="{ay}" x2="{ax2}" y2="{ay}" stroke="{T.ink}" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="3 3"/>')
+            c.add(
+                f'<circle cx="{ax1}" cy="{ay}" r="3" fill="{T.primary}">'
+                f'<animate attributeName="cx" values="{ax1};{ax2}" dur="1.8s" begin="{i * 0.35:.2f}s" repeatCount="indefinite"/></circle>'
+            )
+
+    c.save("qhealthsecure-pipeline.svg", bottom=0)
 
 
 def weekly(days):
